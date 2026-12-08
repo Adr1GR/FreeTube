@@ -176,6 +176,7 @@ import ProxySettings from '../../components/ProxySettings/ProxySettings.vue'
 import SponsorBlockSettings from '../../components/SponsorBlockSettings.vue'
 import ParentalControlSettings from '../../components/ParentalControlSettings.vue'
 import ExperimentalSettings from '../../components/ExperimentalSettings/ExperimentalSettings.vue'
+import PluginSettings from '../../components/PluginSettings/PluginSettings.vue'
 import PasswordSettings from '../../components/PasswordSettings/PasswordSettings.vue'
 import PasswordDialog from '../../components/PasswordDialog/PasswordDialog.vue'
 import FtToggleSwitch from '../../components/FtToggleSwitch/FtToggleSwitch.vue'
@@ -268,6 +269,14 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'database'],
       component: DataSettings
     },
+    ...(process.env.IS_ELECTRON
+      ? [{
+          type: 'plugins',
+          title: t('Settings.Plugin Settings.Plugin Settings'),
+          icon: ['fas', 'puzzle-piece'],
+          component: PluginSettings
+        }]
+      : []),
     ...(process.env.IS_ELECTRON
       ? [
           {

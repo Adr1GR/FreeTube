@@ -1,0 +1,19 @@
+{
+  "name": "Profile Feed AutoReload",
+  "version": "1.2.1",
+  "author": "Tweaked FreeTube",
+  "description": "Reloads the subscriptions feed when you switch profile.",
+  "depends": ["plugin-ui"],
+  "main": "index.js",
+  "settings": [
+    {
+      "id": "reloadDelaySeconds",
+      "type": "number",
+      "label": "Delay between reloads (seconds)",
+      "description": "Minimum wait after an auto-reload before another can run. Default is 180 (3 minutes).",
+      "default": 180,
+      "min": 0,
+      "max": 3600
+    }
+  ]
+}

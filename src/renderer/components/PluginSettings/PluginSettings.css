@@ -1,0 +1,184 @@
+.plugin-warning {
+  text-align: center;
+  font-weight: bold;
+  padding-inline: 4%;
+}
+
+.plugin-actions {
+  justify-content: center;
+  margin-block-end: 16px;
+}
+
+.plugin-empty {
+  text-align: center;
+  padding-block: 16px;
+}
+
+.plugin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block-end: 12px;
+}
+
+.plugin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 12px;
+  padding-inline: 16px;
+  background-color: var(--bg-color);
+  border-radius: 8px;
+}
+
+.plugin-card-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plugin-meta {
+  min-inline-size: 0;
+}
+
+.plugin-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.plugin-config {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block-start: 4px;
+  border-block-start: 1px solid var(--primary-shadow-color, rgb(0 0 0 / 18%));
+}
+
+.plugin-config-field {
+  margin: 0;
+}
+
+.plugin-config-help {
+  display: block;
+  margin-block-start: 4px;
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+.plugin-ranked {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plugin-ranked-label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.plugin-ranked-empty {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.plugin-ranked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plugin-ranked-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline: 8px;
+  background-color: var(--search-bar-color);
+  border-radius: 6px;
+}
+
+.plugin-ranked-priority {
+  min-inline-size: 1.25em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.plugin-ranked-name {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.plugin-ranked-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.plugin-ranked-add {
+  inline-size: min(100%, 280px);
+}
+
+.plugin-ranked :deep(.select) {
+  inline-size: min(100%, 280px);
+}
+
+.plugin-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plugin-name {
+  font-weight: 600;
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+.plugin-tag {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background-color: var(--accent-color);
+  color: var(--text-with-accent-color, #fff);
+}
+
+.plugin-used-by {
+  margin-block: 8px 0;
+  margin-inline: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.plugin-sub {
+  margin-block: 4px 0;
+  margin-inline: 0;
+  opacity: 0.8;
+  font-size: 0.9em;
+}
+
+.plugin-description {
+  margin-block: 8px 0;
+  margin-inline: 0;
+}
+
+.plugin-error {
+  margin-block: 8px 0;
+  margin-inline: 0;
+  color: var(--destructive-color, #e53935);
+}

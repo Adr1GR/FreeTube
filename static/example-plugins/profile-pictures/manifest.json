@@ -1,0 +1,8 @@
+{
+  "name": "Profile Pictures",
+  "version": "1.0.1",
+  "author": "Tweaked FreeTube",
+  "description": "Add a photo when you create or edit a profile. The image is stored by this plugin and shown on profile icons.",
+  "depends": ["plugin-ui"],
+  "main": "index.js"
+}

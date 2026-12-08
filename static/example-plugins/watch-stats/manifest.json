@@ -1,0 +1,26 @@
+{
+  "name": "Watch Stats",
+  "version": "1.9.0",
+  "author": "Tweaked FreeTube",
+  "description": "Watch time, channels and language breakdown from your local history. Can sync to Watchbase.",
+  "depends": ["plugin-ui"],
+  "main": "index.js",
+  "settings": [
+    {
+      "id": "syncUrl",
+      "type": "text",
+      "label": "Watchbase URL",
+      "description": "Base URL of your Watchbase app, without a trailing slash.",
+      "placeholder": "http://127.0.0.1:3000",
+      "default": "http://127.0.0.1:3000"
+    },
+    {
+      "id": "syncKey",
+      "type": "text",
+      "label": "Watchbase API key",
+      "description": "The WATCHBASE_API_KEY from Watchbase. Same secret for every plugin.",
+      "placeholder": "API key",
+      "default": ""
+    }
+  ]
+}

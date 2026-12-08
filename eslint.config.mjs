@@ -444,5 +444,15 @@ export default defineConfig([
       'unicorn/prefer-date-now': 'error',
       'unicorn/prefer-array-index-of': 'error',
     }
+  },
+  {
+    files: ['static/example-plugins/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        FreeTube: 'readonly',
+      },
+      sourceType: 'script',
+    },
   }
 ])

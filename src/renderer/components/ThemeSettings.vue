@@ -83,6 +83,9 @@
         @change="updateSecColor"
       />
     </FtFlexBox>
+    <CustomThemeSettings
+      v-if="usingElectron"
+    />
     <FtPrompt
       v-if="showRestartPrompt"
       :label="$t('Settings[\'The app needs to restart for changes to take effect. Restart and apply change?\']')"
@@ -103,6 +106,7 @@ import FtToggleSwitch from './FtToggleSwitch/FtToggleSwitch.vue'
 import FtSlider from './FtSlider/FtSlider.vue'
 import FtFlexBox from './ft-flex-box/ft-flex-box.vue'
 import FtPrompt from './FtPrompt/FtPrompt.vue'
+import CustomThemeSettings from './CustomThemeSettings/CustomThemeSettings.vue'
 
 import store from '../store/index'
 import { UI_SCALE } from '../../constants.js'

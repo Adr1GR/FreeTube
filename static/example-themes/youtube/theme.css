@@ -1,0 +1,3736 @@
+/* YouTube lookalike for FreeTube (2024+ layout). */
+
+/*
+  Beat FreeTube's `.dark` / `.system[data-system-theme*='dark']` (`#212121`)
+  so the page canvas matches YouTube Dark (`#0f0f0f`).
+*/
+body.customThemes,
+body.customThemes.dark,
+body.customThemes.black,
+body.customThemes.system,
+body.customThemes.system[data-system-theme*='dark'] {
+  --yt-bg: #0f0f0f;
+  --yt-text: #f1f1f1;
+  --yt-text-secondary: #aaa;
+  --yt-text-disabled: #717171;
+  --yt-chip: #272727;
+  --yt-chip-hover: #3f3f3f;
+  --yt-menu: #282828;
+  --yt-raised: #212121;
+  --yt-search-bg: #121212;
+  --yt-search-border: #303030;
+  --yt-search-button: #222;
+  --yt-search-button-hover: #3a3a3a;
+  --yt-overlay: rgb(255 255 255 / 10%);
+  --yt-separator: rgb(255 255 255 / 10%);
+  --yt-link: #3ea6ff;
+  --yt-link-visited: #3ea6ff;
+  --yt-link-soft: rgb(62 166 255 / 20%);
+  --yt-thread: #3f3f3f;
+  --yt-logo-text: #fff;
+  --yt-subscribe-bg: #fff;
+  --yt-subscribe-text: #0f0f0f;
+  --yt-subscribe-hover: #d9d9d9;
+  --yt-shadow: rgb(0 0 0 / 40%);
+  --yt-duration-bg: rgb(0 0 0 / 80%);
+  --yt-red: #f00;
+  --yt-red-dark: #c00;
+  --yt-live: #c00;
+  --yt-chip-selected-bg: #fff;
+  --yt-chip-selected-text: #0f0f0f;
+
+  --primary-text-color: var(--yt-text);
+  --secondary-text-color: var(--yt-text-secondary);
+  --tertiary-text-color: var(--yt-text-secondary);
+  --title-color: var(--yt-text);
+  --bg-color: #0f0f0f;
+  --favorite-icon-color: var(--yt-red);
+  --card-bg-color: #0f0f0f;
+  --secondary-card-bg-color: var(--yt-chip);
+  --scrollbar-color: #aaa;
+  --scrollbar-color-hover: #c0c0c0;
+  --side-nav-color: #0f0f0f;
+  --side-nav-hover-color: var(--yt-chip);
+  --side-nav-active-color: var(--yt-chip);
+  --side-nav-hover-text-color: var(--yt-text);
+  --side-nav-active-text-color: var(--yt-text);
+  --search-bar-color: var(--yt-search-bg);
+  --primary-shadow-color: var(--yt-shadow);
+  --instance-menu-color: var(--yt-menu);
+  --link-color: var(--yt-link);
+  --link-visited-color: var(--yt-link-visited);
+
+  --primary-color: var(--yt-red);
+  --primary-color-hover: #e00;
+  --primary-color-active: var(--yt-red-dark);
+  --text-with-main-color: #fff;
+
+  --accent-color-rgb: 62 166 255;
+  --accent-color-hover: #65b8ff;
+  --accent-color-active: #2b95e0;
+  --accent-color-light: #7ecbff;
+  --accent-color-visited: #3ea6ff;
+  --text-with-accent-color: #0f0f0f;
+
+  --logo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect width='28' height='20' rx='6' fill='%23FF0000'/%3E%3Cpath fill='%23fff' d='M11.2 5.2v9.6L20.4 10z'/%3E%3C/svg%3E");
+  --logo-text: none;
+  --logo-icon-bar-color: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect width='28' height='20' rx='6' fill='%23FF0000'/%3E%3Cpath fill='%23fff' d='M11.2 5.2v9.6L20.4 10z'/%3E%3C/svg%3E");
+  --logo-text-bar-color: none;
+  --logo-primary-color: #f00;
+  --logo-secondary-color: #f00;
+  --logo-tertiary-color: #fff;
+
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+}
+
+body.customThemes.light,
+body.customThemes.system[data-system-theme*='light'] {
+  --yt-bg: #fff;
+  --bg-color: #fff;
+  --card-bg-color: #fff;
+  --side-nav-color: #fff;
+  --yt-text: #0f0f0f;
+  --yt-text-secondary: #606060;
+  --yt-text-disabled: #909090;
+  --yt-chip: #f2f2f2;
+  --yt-chip-hover: #e5e5e5;
+  --yt-menu: #fff;
+  --yt-raised: #fff;
+  --yt-search-bg: #fff;
+  --yt-search-border: #ccc;
+  --yt-search-button: #f8f8f8;
+  --yt-search-button-hover: #f0f0f0;
+  --yt-overlay: rgb(0 0 0 / 5%);
+  --yt-separator: rgb(0 0 0 / 10%);
+  --yt-link: #065fd4;
+  --yt-link-visited: #065fd4;
+  --yt-link-soft: rgb(6 95 212 / 15%);
+  --yt-thread: #d3d3d3;
+  --yt-logo-text: #0f0f0f;
+  --yt-subscribe-bg: #0f0f0f;
+  --yt-subscribe-text: #fff;
+  --yt-subscribe-hover: #272727;
+  --yt-shadow: rgb(0 0 0 / 12%);
+  --yt-duration-bg: rgb(0 0 0 / 80%);
+
+  --accent-color-rgb: 6 95 212;
+  --accent-color-hover: #065fd4;
+  --accent-color-active: #0556bf;
+  --accent-color-light: #3e80e0;
+  --accent-color-visited: #065fd4;
+  --text-with-accent-color: #fff;
+  --logo-tertiary-color: #0f0f0f;
+  --primary-shadow-color: rgb(0 0 0 / 10%);
+  --yt-chip-selected-bg: #0f0f0f;
+  --yt-chip-selected-text: #fff;
+  --scrollbar-color: #8c8c8c;
+  --scrollbar-color-hover: #606060;
+}
+
+/* -------- App chrome -------- */
+
+body.customThemes,
+body.customThemes .app,
+body.customThemes .sideNav {
+  background-color: var(--yt-bg) !important;
+}
+
+body.customThemes .app {
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+}
+
+body.customThemes .routerView {
+  margin-block: 12px;
+  margin-inline: 16px;
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes .routerView {
+    margin-block: 68px;
+    margin-inline: 8px;
+  }
+}
+
+body.customThemes a:link {
+  color: var(--yt-link);
+}
+
+body.customThemes a:visited {
+  color: var(--yt-link-visited);
+}
+
+body.customThemes .title,
+body.customThemes a.title,
+body.customThemes a.title:link,
+body.customThemes a.title:visited,
+body.customThemes h1,
+body.customThemes h2,
+body.customThemes h3,
+body.customThemes .h3Title {
+  color: var(--yt-text) !important;
+  text-decoration: none;
+}
+
+body.customThemes .infoLine,
+body.customThemes .infoLine a,
+body.customThemes .infoLine a:link,
+body.customThemes .infoLine a:visited,
+body.customThemes a.channelName:link,
+body.customThemes a.channelName:visited,
+body.customThemes .playlistTitleLink,
+body.customThemes .playlistTitleLink:link,
+body.customThemes .playlistTitleLink:visited {
+  color: var(--yt-text-secondary) !important;
+  text-decoration: none;
+}
+
+/* -------- Top bar -------- */
+
+body.customThemes .topNav,
+body.customThemes .topNav.topNavBarColor {
+  background-color: var(--yt-bg) !important;
+  box-shadow: none;
+  block-size: 56px;
+  line-height: 56px;
+}
+
+@media only screen and (width >= 961px) {
+  body.customThemes .topNav {
+    grid-template-columns: 1fr minmax(280px, 640px) 1fr;
+  }
+}
+
+body.customThemes .topNav .navButton,
+body.customThemes .topNavBarColor .navButton,
+body.customThemes .topNav .ftIconButton:not(.arrowDisabled) .iconButton,
+body.customThemes .topNavBarColor .ftIconButton:not(.arrowDisabled) .iconButton {
+  color: var(--yt-text) !important;
+}
+
+body.customThemes .topNav .navButton:hover,
+body.customThemes .topNavBarColor .navButton:hover,
+body.customThemes .topNav .ftIconButton:not(.arrowDisabled) .iconButton:hover,
+body.customThemes .topNavBarColor .ftIconButton:not(.arrowDisabled) .iconButton:hover {
+  background-color: var(--yt-chip) !important;
+  color: var(--yt-text) !important;
+}
+
+body.customThemes .logo,
+body.customThemes a.logo,
+body.customThemes a.logo:link,
+body.customThemes a.logo:visited,
+body.customThemes a.logo:hover,
+body.customThemes a.logo:active,
+body.customThemes a.logo:focus {
+  color: var(--yt-logo-text) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+body.customThemes .logo {
+  padding-inline: 8px 16px;
+  border-radius: 0;
+}
+
+body.customThemes .logoIcon {
+  background-image: var(--logo-icon) !important;
+  background-size: 28px 20px !important;
+  background-position: center !important;
+  inline-size: 32px !important;
+  block-size: 22px !important;
+}
+
+body.customThemes .logoText {
+  background-image: none !important;
+  inline-size: auto !important;
+  block-size: 22px !important;
+  margin-inline-start: 2px !important;
+  inset-block-start: 0 !important;
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+}
+
+body.customThemes .logoText::after {
+  content: 'FreeTube';
+  color: var(--yt-logo-text);
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+body.customThemes .yt-page-title {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 4px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--yt-separator);
+  color: var(--yt-text);
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+body.customThemes .yt-page-title[hidden] {
+  display: none !important;
+}
+
+@media only screen and (width > 680px) {
+  body.customThemes[data-yt-hide-page-heading] .routerView .card > h2,
+  body.customThemes[data-yt-hide-page-heading] .routerView .card > .heading > h2,
+  body.customThemes[data-yt-hide-page-heading] .routerView .card > .heading .headingText,
+  body.customThemes[data-yt-hide-page-heading] .ft-likes-heading,
+  body.customThemes[data-yt-hide-page-heading] .settingsMenu > .header {
+    display: none !important;
+  }
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes .yt-page-title {
+    display: none !important;
+  }
+}
+
+/* -------- Search -------- */
+
+body.customThemes .middle {
+  max-inline-size: 640px;
+}
+
+body.customThemes .searchContainer {
+  align-items: stretch;
+}
+
+body.customThemes .searchInput .inputWrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+body.customThemes .searchInput .ft-input {
+  block-size: 40px;
+  margin-block-end: 0;
+  padding-block: 0;
+  padding-inline: 16px 8px;
+  border: 1px solid var(--yt-search-border);
+  border-end-end-radius: 0;
+  border-start-end-radius: 0;
+  border-start-start-radius: 40px;
+  border-end-start-radius: 40px;
+  background-color: var(--yt-search-bg);
+  color: var(--yt-text);
+  font-size: 16px;
+  box-shadow: none;
+}
+
+body.customThemes .searchInput.forceTextColor .ft-input,
+body.customThemes .searchInput.forceTextColor .ft-input:focus {
+  color: var(--yt-text) !important;
+  background-color: var(--yt-search-bg) !important;
+  box-shadow: none !important;
+}
+
+body.customThemes .searchInput.forceTextColor ::placeholder {
+  color: var(--yt-text-secondary) !important;
+}
+
+body.customThemes .ft-input-component.search.showActionButton .ft-input {
+  padding-inline-end: 8px;
+}
+
+body.customThemes .searchInput .inputAction,
+body.customThemes .searchInput.forceTextColor .inputAction {
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  inline-size: 64px;
+  min-inline-size: 64px;
+  border: 1px solid var(--yt-search-border);
+  border-inline-start: 0;
+  border-radius: 0 40px 40px 0;
+  background-color: var(--yt-search-button) !important;
+  color: var(--yt-text) !important;
+  opacity: 1 !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.customThemes .searchInput .inputAction.enabled:hover,
+body.customThemes .searchInput.forceTextColor .inputAction.enabled:hover {
+  background-color: var(--yt-search-button-hover) !important;
+}
+
+body.customThemes .searchInput .clearInputTextButton,
+body.customThemes .searchInput.forceTextColor .clearInputTextButton {
+  color: var(--yt-text) !important;
+  inset-block-start: 2px;
+}
+
+body.customThemes .searchInput .list {
+  background-color: var(--yt-menu);
+  border-radius: 12px;
+  box-shadow: 0 4px 32px var(--yt-shadow);
+  margin-block-start: 4px;
+  overflow: hidden;
+}
+
+body.customThemes .searchInput .list .hover {
+  background-color: var(--yt-chip);
+  color: var(--yt-text);
+}
+
+body.customThemes .navFilterButton.filterChanged {
+  box-shadow: none;
+  color: var(--yt-text);
+}
+
+/* -------- Sidebar -------- */
+
+body.customThemes .sideNav {
+  background-color: var(--yt-bg);
+  box-shadow: none;
+  inset-block-start: 56px;
+  block-size: calc(100vh - 56px);
+}
+
+body.customThemes .sideNav hr {
+  background-color: var(--yt-separator);
+  inline-size: calc(100% - 24px);
+  margin-block: 12px;
+  margin-inline: auto;
+}
+
+body.customThemes .navOption,
+body.customThemes .navOption:link,
+body.customThemes .navOption:visited,
+body.customThemes .navChannel,
+body.customThemes .channelLink,
+body.customThemes .channelLink:link,
+body.customThemes .channelLink:visited {
+  color: var(--yt-text) !important;
+  text-decoration: none !important;
+}
+body.customThemes .navOption svg,
+body.customThemes .navChannel svg,
+body.customThemes .navIcon {
+  color: var(--yt-text) !important;
+  text-decoration: none !important;
+}
+
+body.customThemes .sideNav .navIcon.fa-user-check {
+  transform: none;
+}
+
+body.customThemes .navOption,
+body.customThemes .navChannel {
+  border-radius: 10px;
+}
+
+body.customThemes .navOption:hover,
+body.customThemes .navChannel:hover,
+body.customThemes .navOption:active,
+body.customThemes .navChannel:active,
+body.customThemes .navOption.router-link-active,
+body.customThemes .navOption.router-link-exact-active {
+  background-color: var(--yt-chip);
+  color: var(--yt-text) !important;
+}
+
+body.customThemes .navOption.router-link-active .navLabel,
+body.customThemes .navOption.router-link-exact-active .navLabel {
+  font-weight: 500;
+}
+
+body.customThemes .navLabel {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--yt-text) !important;
+}
+
+/* Subscriptions → Home (YouTube guide icon + label) */
+body.customThemes .sideNav .topNavOption .navIcon {
+  color: transparent !important;
+  fill: transparent !important;
+  inline-size: 24px !important;
+  block-size: 24px !important;
+  margin-inline: auto;
+  background-color: var(--yt-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 21V10.08l8-6.96 8 6.96V21h-6v-6h-4v6H4z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 21V10.08l8-6.96 8 6.96V21h-6v-6h-4v6H4z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+}
+
+body.customThemes .sideNav .topNavOption .navIcon * {
+  opacity: 0;
+}
+
+body.customThemes .sideNav .topNavOption .navLabel {
+  font-size: 0 !important;
+  line-height: 0;
+}
+
+body.customThemes .sideNav .topNavOption .navLabel::after {
+  content: "Home";
+  font-size: 10px;
+  font-weight: inherit;
+  line-height: 1.15;
+  color: inherit;
+}
+
+/* Settings → cogwheel */
+body.customThemes .sideNav a[href="#/settings"] .navIcon,
+body.customThemes .sideNav a[href$="#/settings"] .navIcon,
+body.customThemes .settingsMenu .headingIcon {
+  color: transparent !important;
+  fill: transparent !important;
+  background-color: var(--yt-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 5.889c-.54.13-1.057.35-1.53.655L5.326 5.5a1.875 1.875 0 0 0-2.568.744l-.752 1.302a1.875 1.875 0 0 0 .532 2.477l2.006 1.462a4.5 4.5 0 0 0 0 1.03L2.538 13.977a1.875 1.875 0 0 0-.532 2.477l.752 1.302a1.875 1.875 0 0 0 2.568.744l2.194-1.044c.473.305.99.525 1.53.655l.178 2.072a1.875 1.875 0 0 0 1.85 1.567h1.844c.917 0 1.699-.663 1.85-1.567l.178-2.072c.54-.13 1.057-.35 1.53-.655l2.194 1.044a1.875 1.875 0 0 0 2.568-.744l.752-1.302a1.875 1.875 0 0 0-.532-2.477l-2.006-1.462a4.5 4.5 0 0 0 0-1.03l2.006-1.462a1.875 1.875 0 0 0 .532-2.477l-.752-1.302a1.875 1.875 0 0 0-2.568-.744l-2.194 1.044a4.47 4.47 0 0 0-1.53-.655L14.772 3.817a1.875 1.875 0 0 0-1.85-1.567h-1.844ZM12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 5.889c-.54.13-1.057.35-1.53.655L5.326 5.5a1.875 1.875 0 0 0-2.568.744l-.752 1.302a1.875 1.875 0 0 0 .532 2.477l2.006 1.462a4.5 4.5 0 0 0 0 1.03L2.538 13.977a1.875 1.875 0 0 0-.532 2.477l.752 1.302a1.875 1.875 0 0 0 2.568.744l2.194-1.044c.473.305.99.525 1.53.655l.178 2.072a1.875 1.875 0 0 0 1.85 1.567h1.844c.917 0 1.699-.663 1.85-1.567l.178-2.072c.54-.13 1.057-.35 1.53-.655l2.194 1.044a1.875 1.875 0 0 0 2.568-.744l.752-1.302a1.875 1.875 0 0 0-.532-2.477l-2.006-1.462a4.5 4.5 0 0 0 0-1.03l2.006-1.462a1.875 1.875 0 0 0 .532-2.477l-.752-1.302a1.875 1.875 0 0 0-2.568-.744l-2.194 1.044a4.47 4.47 0 0 0-1.53-.655L14.772 3.817a1.875 1.875 0 0 0-1.85-1.567h-1.844ZM12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body.customThemes .sideNav a[href="#/settings"] .navIcon,
+body.customThemes .sideNav a[href$="#/settings"] .navIcon {
+  inline-size: 24px !important;
+  block-size: 24px !important;
+  margin-inline: auto;
+}
+
+body.customThemes .sideNav a[href="#/settings"] .navIcon *,
+body.customThemes .sideNav a[href$="#/settings"] .navIcon *,
+body.customThemes .settingsMenu .headingIcon * {
+  opacity: 0;
+}
+
+@media only screen and (width > 680px) {
+  body.customThemes .sideNav:not(.opened) .navOption {
+    margin-inline: 4px;
+    padding-block: 12px 10px;
+    padding-inline: 0;
+  }
+
+  body.customThemes .sideNav:not(.opened) .navLabel {
+    font-size: 10px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    padding-inline: 1px;
+  }
+
+  body.customThemes .sideNav.opened {
+    inline-size: 240px;
+  }
+
+  body.customThemes .sideNav.opened .inner {
+    inline-size: 240px;
+    padding-block: 12px;
+    padding-inline: 12px;
+    box-sizing: border-box;
+  }
+
+  body.customThemes .sideNav.opened .topNavOption {
+    margin-block-start: 0;
+  }
+
+  body.customThemes .sideNav.opened .navOption,
+  body.customThemes .sideNav.opened .navChannel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    min-block-size: 40px;
+    padding-block: 0;
+    padding-inline: 12px;
+    margin-block: 0;
+    margin-inline: 0;
+    box-sizing: border-box;
+  }
+
+  body.customThemes .sideNav.opened .thumbnailContainer,
+  body.customThemes .sideNav.opened .navChannel .thumbnailContainer {
+    position: static !important;
+    transform: none !important;
+    inset: auto !important;
+    float: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: 24px;
+    block-size: 24px;
+    margin: 0 !important;
+  }
+
+  body.customThemes .sideNav.opened .navIcon,
+  body.customThemes .sideNav.opened .navIcon.navIconExpand,
+  body.customThemes .sideNav.opened .navIcon.fa-user-check,
+  body.customThemes .sideNav.opened .topNavOption .navIcon {
+    inline-size: 24px !important;
+    block-size: 24px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  body.customThemes .sideNav.opened .channelThumbnail,
+  body.customThemes .sideNav.opened .channelThumbnail.noThumbnail {
+    inline-size: 24px;
+    block-size: 24px;
+    font-size: 24px;
+  }
+
+  body.customThemes .sideNav.opened .navLabel,
+  body.customThemes .sideNav.opened .navOption .navLabel,
+  body.customThemes .sideNav.opened .navChannel .navLabel {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0 !important;
+    padding: 0;
+    text-align: start;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--yt-text) !important;
+  }
+
+  body.customThemes .sideNav.opened .topNavOption .navLabel::after {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes .sideNav {
+    inset-block-start: auto;
+    block-size: 56px;
+    border-block-start: 1px solid var(--yt-separator);
+  }
+}
+
+/* -------- Cards / pages -------- */
+
+body.customThemes .card:not(.profileList):not(.promptCard):not(.videoDescription),
+body.customThemes .ft-card:not(.profileList):not(.promptCard):not(.videoDescription) {
+  background-color: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-inline: 0;
+  overflow: visible;
+}
+
+body.customThemes .sectionBody {
+  background-color: var(--yt-raised);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+body.customThemes .ft-card.promptCard,
+body.customThemes .promptCard {
+  background-color: var(--yt-menu);
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgb(0 0 0 / 45%);
+  color: var(--yt-text);
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+body.customThemes .promptCard.slim {
+  inline-size: fit-content;
+  max-inline-size: min(920px, calc(100% - 32px));
+  inset-inline: 0;
+  margin-inline: auto;
+  position: relative;
+  padding-block: 12px 16px;
+  padding-inline: 20px 24px;
+}
+
+body.customThemes .promptCard .radioFlexBox {
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-inline: 0;
+}
+
+body.customThemes .promptCard .searchRadio {
+  text-align: start;
+  flex: 0 1 auto;
+  min-inline-size: 9.5em;
+}
+
+body.customThemes .promptCard h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-block: 4px 12px;
+}
+
+body.customThemes .searchFilterCloseButtonContainer {
+  margin-block-start: 12px;
+}
+
+body.customThemes .searchFilterCloseButtonContainer .btn {
+  background-color: var(--yt-chip) !important;
+  border: none !important;
+  color: var(--yt-text) !important;
+  border-radius: 18px;
+  min-inline-size: 96px;
+}
+
+body.customThemes .ftNotificationBanner {
+  background-color: var(--yt-chip);
+  color: var(--yt-text);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* -------- Buttons -------- */
+
+body.customThemes .btn {
+  border-radius: 18px;
+  box-shadow: none;
+  border-width: 0;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body.customThemes .subscribeButton.btn {
+  background-color: var(--yt-subscribe-bg) !important;
+  border-color: transparent !important;
+  color: var(--yt-subscribe-text) !important;
+  box-shadow: none !important;
+  min-inline-size: 0;
+  padding-block: 8px;
+  padding-inline: 16px;
+  font-size: 14px;
+  border-radius: 18px !important;
+}
+
+body.customThemes .subscribeButton.btn:hover {
+  background-color: var(--yt-subscribe-hover) !important;
+}
+
+body.customThemes .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn {
+  background-color: var(--yt-chip) !important;
+  color: var(--yt-text) !important;
+}
+
+body.customThemes .watchVideoInfo .subscribeButton.btn[data-yt-action] {
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.customThemes .watchVideoInfo .subscribeButton.btn[data-yt-action]::before {
+  content: attr(data-yt-action);
+  color: var(--yt-subscribe-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+body.customThemes .watchVideoInfo .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn,
+body.customThemes .watchVideoInfo .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn[data-yt-action] {
+  color: transparent !important;
+}
+
+body.customThemes .watchVideoInfo .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn[data-yt-action]::before {
+  color: var(--yt-text);
+}
+
+body.customThemes .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn:hover {
+  background-color: var(--yt-chip-hover) !important;
+}
+
+body.customThemes .profileDropdownToggle.btn {
+  background-color: var(--yt-chip) !important;
+  border-color: transparent !important;
+  color: var(--yt-text) !important;
+  box-shadow: none !important;
+  min-inline-size: 36px;
+  padding-block: 8px;
+  padding-inline: 10px;
+  margin-inline-start: 8px;
+  border-radius: 18px !important;
+}
+
+body.customThemes .profileDropdownToggle.btn:hover {
+  background-color: var(--yt-chip-hover) !important;
+}
+
+body.customThemes .buttonList {
+  background-color: transparent;
+  box-shadow: none;
+  border-radius: 18px;
+  overflow: visible;
+  gap: 0;
+  align-items: center;
+  margin: 0;
+}
+
+body.customThemes .subscribeButton.hasProfileDropdownToggle {
+  border-inline-end: 0 !important;
+  border-radius: 18px !important;
+}
+
+body.customThemes .unsubscribeContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.customThemes .unsubscribeContainer .ftSubscribeButton,
+body.customThemes .unsubscribeContainer .buttonList {
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0;
+  gap: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.customThemes .unsubscribeContainer .subscribeButton.btn,
+body.customThemes .unsubscribeContainer .profileDropdownToggle.btn {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  block-size: 36px !important;
+  min-block-size: 36px !important;
+  max-block-size: 36px !important;
+  margin: 0 !important;
+  padding-block: 0 !important;
+  line-height: 1;
+  flex: none;
+}
+
+body.customThemes .unsubscribeContainer .subscribeButton.btn {
+  min-inline-size: 0 !important;
+  padding-inline: 14px !important;
+  font-size: 13px;
+}
+
+body.customThemes .unsubscribeContainer .subscribeButton.hasProfileDropdownToggle.btn {
+  padding-inline: 14px 12px !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+
+body.customThemes .unsubscribeContainer .profileDropdownToggle.btn {
+  min-inline-size: 36px !important;
+  inline-size: 36px;
+  padding-inline: 0 !important;
+  margin-inline-start: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+}
+
+body.customThemes .videoOptions .iconButton,
+body.customThemes .watchVideoInfo .iconButton.base,
+body.customThemes .watchVideoInfo .iconButton.primary,
+body.customThemes .watchVideoInfo .iconButton.secondary {
+  background-color: var(--yt-chip);
+  color: var(--yt-text);
+  border-radius: 18px !important;
+  box-shadow: none;
+}
+
+body.customThemes .watchVideoInfo .videoOptions .iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: 36px;
+  min-block-size: 36px;
+  padding-block: 0 !important;
+  padding-inline: 14px !important;
+}
+
+body.customThemes .watchVideoInfo .videoOptions {
+  gap: 8px;
+}
+
+body.customThemes .watchVideoInfo .videoOptionsMobileRow {
+  gap: 8px;
+}
+
+body.customThemes .videoOptions .iconButton:hover,
+body.customThemes .watchVideoInfo .iconButton.base:hover,
+body.customThemes .watchVideoInfo .iconButton.primary:hover,
+body.customThemes .watchVideoInfo .iconButton.secondary:hover {
+  background-color: var(--yt-chip-hover);
+}
+
+body.customThemes .watchVideoInfo .iconButton.pressed,
+body.customThemes .watchVideoInfo .iconButton.active,
+body.customThemes .videoOptions .iconButton.pressed,
+body.customThemes .videoOptions .iconButton.active {
+  background-color: var(--yt-chip-hover);
+  color: var(--yt-link);
+}
+
+body.customThemes .watchVideoInfo .iconButton.favorite,
+body.customThemes .watchVideoInfo .iconButton.favorite:hover {
+  color: var(--yt-red);
+}
+
+body.customThemes .ft-likes-icon-button.is-on,
+body.customThemes .ft-likes-icon-button.is-on:hover,
+body.customThemes .ft-likes-icon-button.is-on:focus-visible,
+body.customThemes .videoOptions .ft-likes-icon-button.is-on,
+body.customThemes .ft-player-picture-icon-button.is-on,
+body.customThemes .ft-player-picture-icon-button.is-on:hover,
+body.customThemes .ft-player-picture-icon-button.is-on:focus-visible,
+body.customThemes .videoOptions .ft-player-picture-icon-button.is-on {
+  background-color: var(--yt-chip-hover) !important;
+  color: var(--yt-text) !important;
+  box-shadow: none;
+}
+
+body.customThemes .ft-likes-icon-button.is-on svg,
+body.customThemes .ft-player-picture-icon-button.is-on svg {
+  fill: currentcolor;
+  color: inherit;
+}
+
+body.customThemes .iconDropdown,
+body.customThemes .profileDropdown {
+  background-color: var(--yt-menu) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 32px var(--yt-shadow);
+  overflow: hidden;
+}
+
+body.customThemes .ftSubscribeButton .profileDropdown {
+  z-index: 20;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body.customThemes .ftSubscribeButton .profile {
+  align-items: center;
+  block-size: 40px;
+}
+
+body.customThemes .ftSubscribeButton .colorOption {
+  inline-size: 28px;
+  block-size: 28px;
+  margin: 0;
+  inset-block-end: unset;
+}
+
+body.customThemes .ftSubscribeButton .profileName {
+  display: flex;
+  align-items: center;
+  block-size: auto;
+  margin: 0;
+  line-height: 1.25;
+  min-inline-size: 0;
+}
+
+body.customThemes .ftSubscribeButton .initial {
+  font-size: 14px;
+}
+
+body.customThemes .ft-card.profileList {
+  display: block;
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: 240px;
+  max-inline-size: min(320px, calc(100vw - 24px));
+  block-size: auto;
+  margin: 0;
+  padding: 8px;
+  overflow: hidden;
+  background-color: var(--yt-menu) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 32px var(--yt-shadow);
+}
+
+body.customThemes .ft-card.profileList .profileWrapper {
+  min-block-size: 0;
+  max-block-size: min(320px, 50vh);
+  margin-block-start: 44px;
+}
+
+body.customThemes .ft-card.profileList .profile,
+body.customThemes .ft-card.profileList .profileName {
+  block-size: 40px;
+}
+
+body.customThemes .ft-card.profileList .profile .colorOption {
+  inline-size: 28px;
+  block-size: 28px;
+  margin: 6px;
+  inset-block-end: 0;
+}
+
+body.customThemes .ft-card.profileList .initial {
+  font-size: 14px;
+}
+
+body.customThemes .profileListTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body.customThemes .iconDropdown .listItem:hover,
+body.customThemes .profile:hover {
+  background-color: var(--yt-chip);
+}
+
+/* -------- Video grid / list -------- */
+
+body.customThemes .grid {
+  gap: 16px 16px;
+  isolation: isolate;
+  overflow: visible;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media only screen and (width <= 1200px) {
+  body.customThemes .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.customThemes .ft-list-item {
+  padding: 0;
+}
+
+body.customThemes .ft-list-item.watched {
+  background-color: transparent;
+}
+
+body.customThemes .ft-list-item.grid {
+  position: relative;
+  isolation: isolate;
+  align-self: start;
+  block-size: auto;
+  min-block-size: 0;
+  border-radius: 12px;
+}
+
+body.customThemes .ft-list-item.grid::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 16px;
+  background-color: var(--yt-chip);
+  transform: scale(0.96);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition:
+    transform 0.1s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.customThemes .ft-list-item.grid .videoThumbnail,
+body.customThemes .ft-list-item.grid .channelThumbnail,
+body.customThemes .ft-list-item.grid .info {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.customThemes .ft-list-item.grid:hover,
+  body.customThemes .ft-list-item.grid:focus-within,
+  body.customThemes .ft-list-item.recommendation:hover,
+  body.customThemes .ft-list-item.recommendation:focus-within,
+  body.customThemes .ft-list-item.watchPlaylistItem:hover,
+  body.customThemes .ft-list-item.watchPlaylistItem:focus-within {
+    z-index: 2;
+  }
+
+  body.customThemes .ft-list-item.grid:hover::before,
+  body.customThemes .ft-list-item.grid:focus-within::before,
+  body.customThemes .ft-list-item.recommendation:hover::before,
+  body.customThemes .ft-list-item.recommendation:focus-within::before,
+  body.customThemes .ft-list-item.watchPlaylistItem:hover::before,
+  body.customThemes .ft-list-item.watchPlaylistItem:focus-within::before {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  body.customThemes .ft-list-item.grid:hover .addToPlaylistIcon,
+  body.customThemes .ft-list-item.grid:hover .quickBookmarkVideoIcon,
+  body.customThemes .ft-list-item.grid:focus-within .addToPlaylistIcon,
+  body.customThemes .ft-list-item.grid:focus-within .quickBookmarkVideoIcon,
+  body.customThemes .ft-list-item.recommendation:hover .addToPlaylistIcon,
+  body.customThemes .ft-list-item.recommendation:hover .quickBookmarkVideoIcon,
+  body.customThemes .ft-list-item.recommendation:focus-within .addToPlaylistIcon,
+  body.customThemes .ft-list-item.recommendation:focus-within .quickBookmarkVideoIcon {
+    background-color: rgb(0 0 0 / 80%);
+    border-radius: 4px;
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.customThemes .ft-list-item.grid::before,
+  body.customThemes .ft-list-item.recommendation::before,
+  body.customThemes .ft-list-item.watchPlaylistItem::before {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+  }
+
+  body.customThemes .ft-list-item.grid:hover::before,
+  body.customThemes .ft-list-item.grid:focus-within::before,
+  body.customThemes .ft-list-item.recommendation:hover::before,
+  body.customThemes .ft-list-item.recommendation:focus-within::before,
+  body.customThemes .ft-list-item.watchPlaylistItem:hover::before,
+  body.customThemes .ft-list-item.watchPlaylistItem:focus-within::before {
+    opacity: 1;
+  }
+}
+
+body.customThemes .thumbnailImage,
+body.customThemes .thumbnailLink {
+  border-radius: 12px;
+}
+
+body.customThemes .thumbnailLink:hover,
+body.customThemes .thumbnailLink:focus {
+  outline: none !important;
+}
+
+body.customThemes .videoDuration {
+  background-color: var(--yt-duration-bg) !important;
+  color: #fff !important;
+  border-radius: 4px;
+  font-size: 12px !important;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  opacity: 1;
+  padding-block: 3px;
+  padding-inline: 4px;
+  margin: 4px;
+}
+
+body.customThemes .videoDuration.live {
+  background-color: var(--yt-live) !important;
+  color: #fff !important;
+  text-transform: uppercase;
+}
+
+body.customThemes .videoWatched {
+  background-color: var(--yt-duration-bg);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 4px;
+  padding: 3px 4px;
+}
+
+body.customThemes .watchedProgressBar {
+  background-color: var(--yt-red);
+  block-size: 3px;
+}
+
+body.customThemes .videoCountContainer .background {
+  background-color: rgb(0 0 0 / 80%);
+  opacity: 1;
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
+}
+
+/* -------- Playlists page -------- */
+/* Route attr, plugin-ui page attr, or the create-playlist button — so this
+   still applies if the page card was never tagged. */
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .grid ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .grid ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .grid {
+  gap: 24px 16px;
+  justify-content: stretch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media only screen and (width <= 1500px) {
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .grid ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .grid ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (width <= 1100px) {
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .grid ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .grid ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .grid ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .grid ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media only screen and (width > 680px) {
+  body.customThemes[data-yt-route="playlists"][data-yt-hide-page-heading] .routerView .ft-card > .heading .headingText ,
+body.customThemes[data-ftui-page="playlists"][data-yt-hide-page-heading] .routerView .ft-card > .heading .headingText ,
+body.customThemes[data-yt-hide-page-heading] .routerView .ft-card:has(.newPlaylistButton) > .heading .headingText {
+    display: flex !important;
+    align-items: center;
+    gap: 0;
+  }
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .heading ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .heading ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 12px;
+  margin-block-end: 16px;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .headingText ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .headingText ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .headingText {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  margin: 0 0 4px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yt-text);
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .headingIcon ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .headingIcon ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .headingIcon {
+  display: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .newPlaylistButton ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .newPlaylistButton ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .newPlaylistButton {
+  display: inline-flex;
+  order: 2;
+  margin: 0;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .newPlaylistButton .iconButton ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .newPlaylistButton .iconButton ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .newPlaylistButton .iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0 !important;
+  font-size: 18px !important;
+  background-color: var(--yt-chip) !important;
+  color: var(--yt-text) !important;
+  box-shadow: none !important;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .newPlaylistButton .iconButton:hover,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .newPlaylistButton .iconButton:hover,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .newPlaylistButton .iconButton:hover,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .newPlaylistButton .iconButton:focus-visible ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .newPlaylistButton .iconButton:focus-visible ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .newPlaylistButton .iconButton:focus-visible {
+  background-color: var(--yt-chip-hover) !important;
+  color: var(--yt-text) !important;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .searchInputsRow ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .searchInputsRow ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .searchInputsRow {
+  display: block;
+  order: 3;
+  flex: 1 1 220px;
+  min-inline-size: 180px;
+  max-inline-size: 320px;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .searchInputsRow .ft-input ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .searchInputsRow .ft-input ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .searchInputsRow .ft-input {
+  block-size: 40px;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 16px;
+  border: 1px solid var(--yt-search-border);
+  border-radius: 40px;
+  background-color: var(--yt-search-bg);
+  color: var(--yt-text);
+  font-size: 14px;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .searchInputsRow .clearInputTextButton ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .searchInputsRow .clearInputTextButton ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .searchInputsRow .clearInputTextButton {
+  inset-block-start: 0;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .optionsRow ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .optionsRow ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .optionsRow {
+  display: contents;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .optionsRow .switch-ctn ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .optionsRow .switch-ctn ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .optionsRow .switch-ctn {
+  order: 4;
+  margin: 0;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .optionsRow .switch-label ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .optionsRow .switch-label ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .optionsRow .switch-label {
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--yt-text-secondary);
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect.select ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect.select ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect.select {
+  display: inline-flex;
+  align-items: center;
+  order: 1;
+  position: relative;
+  float: none !important;
+  inline-size: auto !important;
+  min-block-size: 32px;
+  margin: 0 !important;
+  padding: 0;
+  border-radius: 16px;
+  background-color: var(--yt-chip-selected-bg);
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect:hover ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect:hover ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect:hover {
+  filter: brightness(0.92);
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-text ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-text ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-label ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-label ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-label {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-block: 6px;
+  padding-inline: 12px 4px;
+  font-size: 0;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--yt-chip-selected-text);
+  pointer-events: none;
+  inset: auto;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-label::after ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-label::after ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-label::after {
+  content: attr(data-yt-sort);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: inherit;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-label:not([data-yt-sort]) ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-label:not([data-yt-sort]) ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-label:not([data-yt-sort]) {
+  font-size: 14px;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-text:focus ~ .select-label,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-text:focus ~ .select-label,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-text:focus ~ .select-label,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-text:valid ~ .select-label ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-text:valid ~ .select-label ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-text:valid ~ .select-label {
+  inset-block-start: auto;
+  font-size: 0;
+  color: var(--yt-chip-selected-text);
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-icon ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-icon ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-icon {
+  display: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect.select::after ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect.select::after ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect.select::after {
+  content: '';
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  margin-inline-end: 8px;
+  background-color: var(--yt-chip-selected-text);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 15.4-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 15.4-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .iconSelect,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .iconSelect,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .iconSelect,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-bar,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-bar,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-bar,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .sortSelect .select-highlight ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .sortSelect .select-highlight ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .sortSelect .select-highlight {
+  display: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid {
+  overflow: visible;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .videoThumbnail {
+  overflow: visible;
+  margin-block-start: 8px;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail::before,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail::before,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .videoThumbnail::before,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail::after ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail::after ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .videoThumbnail::after {
+  content: '';
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-start: -8px;
+  z-index: 0;
+  block-size: 12px;
+  border-radius: 12px 12px 0 0;
+  background-color: var(--yt-chip-hover);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 25%);
+  pointer-events: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail::after ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .videoThumbnail::after ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .videoThumbnail::after {
+  inset-inline: 8px;
+  inset-block-start: -4px;
+  background-color: var(--yt-chip);
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .thumbnailLink ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .thumbnailLink ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .thumbnailLink {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer {
+  place-self: end end !important;
+  z-index: 2;
+  display: grid;
+  inline-size: auto !important;
+  margin: 0 6px 6px 0;
+  overflow: hidden;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .background ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .background ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer .background {
+  border-radius: 4px;
+  background-color: rgb(0 0 0 / 80%);
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer .inner {
+  flex-direction: row;
+  gap: 6px;
+  padding-block: 3px;
+  padding-inline: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:last-child ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:last-child ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer .inner > div:last-child {
+  order: -1;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #fff;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child {
+  font-size: 0;
+  line-height: 0;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child::after ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child::after ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child::after {
+  content: attr(data-yt-count-label);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child:not([data-yt-count-label])::after ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child:not([data-yt-count-label])::after ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child:not([data-yt-count-label])::after {
+  content: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child:not([data-yt-count-label]) ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child:not([data-yt-count-label]) ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .videoThumbnail .videoCountContainer .inner > div:first-child:not([data-yt-count-label]) {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .info ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .info ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    'title icons'
+    'meta icons';
+  column-gap: 4px;
+  margin-block-start: 10px;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .title ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .title ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .title {
+  grid-area: title;
+  min-inline-size: 0;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .title,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .title,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .title,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item.grid .h3Title ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item.grid .h3Title ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item.grid .h3Title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item .infoLine ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item .infoLine ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item .infoLine {
+  display: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .playlistIcons ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .playlistIcons ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .playlistIcons {
+  grid-area: icons;
+  align-self: start;
+  justify-self: end;
+  margin: 0;
+  opacity: 1;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .playlistIcons .iconButton ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .playlistIcons .iconButton ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .playlistIcons .iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--yt-text) !important;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .playlistIcons .iconButton:hover,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .playlistIcons .iconButton:hover,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .playlistIcons .iconButton:hover,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .playlistIcons .iconButton:focus-visible ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .playlistIcons .iconButton:focus-visible ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .playlistIcons .iconButton:focus-visible {
+  background-color: var(--yt-chip) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .playlistIcons ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .playlistIcons ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .playlistIcons {
+    opacity: 0;
+  }
+
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item:hover .playlistIcons,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item:hover .playlistIcons,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item:hover .playlistIcons,
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .ft-list-item:focus-within .playlistIcons ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .ft-list-item:focus-within .playlistIcons ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .ft-list-item:focus-within .playlistIcons {
+    opacity: 1;
+  }
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .yt-playlist-meta ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .yt-playlist-meta ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .yt-playlist-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  grid-area: meta;
+  gap: 2px;
+  margin-block-start: 2px;
+  min-inline-size: 0;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .yt-playlist-privacy,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .yt-playlist-privacy,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .yt-playlist-privacy,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .yt-playlist-updated ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .yt-playlist-updated ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .yt-playlist-updated {
+  margin: 0;
+  color: var(--yt-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .yt-playlist-view,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .yt-playlist-view,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .yt-playlist-view,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .yt-playlist-view:link,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .yt-playlist-view:link,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .yt-playlist-view:link,
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .yt-playlist-view:visited ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .yt-playlist-view:visited ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .yt-playlist-view:visited {
+  margin-block-start: 4px;
+  color: var(--yt-text) !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+body.customThemes[data-yt-route="playlists"] .routerView .ft-card .yt-playlist-view:hover ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .yt-playlist-view:hover ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .yt-playlist-view:hover {
+  color: var(--yt-text) !important;
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .headingText ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .headingText ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .headingText {
+    font-size: 28px;
+  }
+
+  body.customThemes[data-yt-route="playlists"] .routerView .ft-card .searchInputsRow ,
+body.customThemes[data-ftui-page="playlists"] .routerView .ft-card .searchInputsRow ,
+body.customThemes .routerView .ft-card:has(.newPlaylistButton) .searchInputsRow {
+    flex: 1 1 100%;
+    max-inline-size: none;
+  }
+}
+
+/* -------- History page -------- */
+/* Same three keys as Playlists: route, plugin-ui page, or History heading + options row. */
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) {
+  --yt-history-aside: 360px;
+  --yt-history-gap: 48px;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  column-gap: var(--yt-history-gap);
+  row-gap: 12px;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > h2 ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2 ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2 {
+  order: 1;
+  flex: 1 1 calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+  max-inline-size: calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-input-component ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-input-component ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-input-component {
+  order: 2;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 var(--yt-history-aside);
+  inline-size: var(--yt-history-aside);
+  max-inline-size: var(--yt-history-aside);
+  margin-block-end: 8px;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .yt-history-chips ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .yt-history-chips ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .yt-history-chips {
+  order: 3;
+  position: relative;
+  z-index: 2;
+  flex: 1 1 calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+  max-inline-size: calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow {
+  order: 4;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 var(--yt-history-aside);
+  inline-size: var(--yt-history-aside);
+  max-inline-size: var(--yt-history-aside);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .grid,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .list,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .list,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .list,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-flex-box ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-flex-box ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-flex-box {
+  order: 5;
+  flex: 1 1 calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+  max-inline-size: calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .yt-history-aside ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .yt-history-aside ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .yt-history-aside {
+  order: 6;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 var(--yt-history-aside);
+  inline-size: var(--yt-history-aside);
+  max-inline-size: var(--yt-history-aside);
+  align-self: start;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-auto-load-next-page-wrapper ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-auto-load-next-page-wrapper ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-auto-load-next-page-wrapper {
+  order: 7;
+  flex: 1 1 calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+  max-inline-size: calc(100% - var(--yt-history-aside) - var(--yt-history-gap));
+}
+
+@media only screen and (width > 680px) {
+  body.customThemes[data-yt-route="history"][data-yt-hide-page-heading] .routerView .ft-card > h2 ,
+body.customThemes[data-ftui-page="history"][data-yt-hide-page-heading] .routerView .ft-card > h2 ,
+body.customThemes[data-yt-hide-page-heading] .routerView .ft-card:has(> h2):has(> .optionsRow) > h2 {
+    display: flex !important;
+    align-items: center;
+    gap: 0;
+  }
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > h2 ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2 ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2 {
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yt-text);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > h2 .headingIcon ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2 .headingIcon ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2 .headingIcon {
+  display: none;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > h2[data-yt-heading] ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2[data-yt-heading] ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2[data-yt-heading] {
+  font-size: 0;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > h2[data-yt-heading]::after ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2[data-yt-heading]::after ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2[data-yt-heading]::after {
+  content: attr(data-yt-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yt-text);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-chips ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-chips ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 4px 20px;
+  pointer-events: auto;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-chip ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-chip ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-chip {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--yt-chip);
+  color: var(--yt-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-chip:hover ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-chip:hover ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-chip:hover {
+  background-color: var(--yt-chip-hover);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-chip.is-on ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-chip.is-on ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-chip.is-on {
+  background-color: var(--yt-chip-selected-bg);
+  color: var(--yt-chip-selected-text);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-input-component::before ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-input-component::before ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-input-component::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 4px;
+  z-index: 1;
+  inline-size: 24px;
+  block-size: 24px;
+  background-color: var(--yt-text-secondary);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-input-component .ft-input ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-input-component .ft-input ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-input-component .ft-input {
+  block-size: 40px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 40px 8px;
+  border: 0 !important;
+  border-block-end: 1px solid var(--yt-text-disabled) !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  color: var(--yt-text);
+  font-size: 16px;
+  box-shadow: none !important;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-input-component .ft-input:focus ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-input-component .ft-input:focus ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-input-component .ft-input:focus {
+  border-block-end-width: 2px !important;
+  border-block-end-color: var(--yt-text) !important;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-input-component .clearInputTextButton ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-input-component .clearInputTextButton ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-input-component .clearInputTextButton {
+  inset-block-start: 4px;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-block-end: 16px;
+  grid-template-columns: none;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .switch-ctn ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .switch-ctn ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .switch-ctn {
+  margin: 0;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .switch-label ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .switch-label ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .switch-label {
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--yt-text-secondary);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect.select ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect.select ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect.select {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  float: none !important;
+  inline-size: auto !important;
+  min-block-size: 32px;
+  margin: 0 0 8px !important;
+  padding: 0;
+  border-radius: 16px;
+  background-color: var(--yt-chip);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-text ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-text ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-label ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-label ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-label {
+  position: static;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-block: 6px;
+  padding-inline: 12px 4px;
+  font-size: 0;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--yt-text);
+  pointer-events: none;
+  inset: auto;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-label::after ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-label::after ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-label::after {
+  content: attr(data-yt-sort);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: inherit;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-label:not([data-yt-sort]) ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-label:not([data-yt-sort]) ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-label:not([data-yt-sort]) {
+  font-size: 14px;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-text:focus ~ .select-label,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-text:focus ~ .select-label,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-text:focus ~ .select-label,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-text:valid ~ .select-label ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-text:valid ~ .select-label ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-text:valid ~ .select-label {
+  inset-block-start: auto;
+  font-size: 0;
+  color: var(--yt-text);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-icon,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-icon,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-icon,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .iconSelect,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .iconSelect,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .iconSelect,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-bar,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-bar,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-bar,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect .select-highlight ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect .select-highlight ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect .select-highlight {
+  display: none;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow .sortSelect.select::after ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow .sortSelect.select::after ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow .sortSelect.select::after {
+  content: '';
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  margin-inline-end: 8px;
+  background-color: var(--yt-text);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 15.4-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 15.4-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-tools ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-tools ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-start: 8px;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-tool ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-tool ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-tool {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding-block: 10px;
+  padding-inline: 12px 8px;
+  border-radius: 10px;
+  color: var(--yt-text) !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-decoration: none !important;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-tool:hover ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-tool:hover ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-tool:hover {
+  background-color: var(--yt-chip);
+  color: var(--yt-text) !important;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-tool-icon ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-tool-icon ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-tool-icon {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  background-color: var(--yt-text);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-tool-icon[data-icon="trash"] ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-tool-icon[data-icon="trash"] ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-tool-icon[data-icon="trash"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-tool-icon[data-icon="pause"] ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-tool-icon[data-icon="pause"] ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-tool-icon[data-icon="pause"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 19h4V5H6zm8-14v14h4V5z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 19h4V5H6zm8-14v14h4V5z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-tool-icon[data-icon="gear"] ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-tool-icon[data-icon="gear"] ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-tool-icon[data-icon="gear"] {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.2 7.2 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.48-.41h-3.84a.49.49 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.86 13.65a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.39.3.59.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.25.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.2 7.2 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.48-.41h-3.84a.49.49 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.86 13.65a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.39.3.59.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.25.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .grid,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .list ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .list ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .grid ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .grid ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .grid > .grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .grid > .grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .grid > .grid,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .list > .list,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .list > .list,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .list > .list,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .list > .grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .list > .grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .list > .grid,
+body.customThemes[data-yt-route="history"] .routerView .ft-card > .grid > .list ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .grid > .list ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .grid > .list {
+  display: block;
+  min-block-size: 0;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-day ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-day ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-day {
+  margin: 8px 0 4px;
+  color: var(--yt-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .yt-history-day:first-child ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .yt-history-day:first-child ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .yt-history-day:first-child {
+  margin-block-start: 0;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  overflow: visible;
+  border-radius: 12px;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid::before,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid::before,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid::before,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list::before ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list::before ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list::before {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 16px;
+  background-color: var(--yt-chip);
+  transform: scale(0.98);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition:
+    transform 0.1s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .videoThumbnail,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .videoThumbnail,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .videoThumbnail,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .info,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .info,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .info,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .buttonStack ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .buttonStack ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .buttonStack {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid:hover,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid:hover,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid:hover,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid:focus-within,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid:focus-within,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid:focus-within,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list:hover,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list:hover,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list:hover,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list:focus-within ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list:focus-within ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list:focus-within {
+    z-index: 2;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid:hover::before,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid:hover::before,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid:hover::before,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid:focus-within::before,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid:focus-within::before,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid:focus-within::before,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list:hover::before,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list:hover::before,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list:hover::before,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list:focus-within::before ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list:focus-within::before ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list:focus-within::before {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid::before,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid::before,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid::before,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list::before ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list::before ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list::before {
+    transform: none;
+    transition: opacity 0.1s ease;
+  }
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid .videoThumbnail,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid .videoThumbnail,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid .videoThumbnail,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list .videoThumbnail ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list .videoThumbnail ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list .videoThumbnail {
+  inline-size: 246px !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .thumbnailLink,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .thumbnailLink,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .thumbnailLink,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .thumbnailImage ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .thumbnailImage ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .thumbnailImage {
+  inline-size: 100% !important;
+  max-inline-size: none !important;
+  border-radius: 12px;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .thumbnailImage ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .thumbnailImage ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .thumbnailImage {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .info ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .info ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .info {
+  min-inline-size: 0;
+  margin: 0;
+  padding-block-end: 0;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid .title,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid .title,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid .title,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid .h3Title,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid .h3Title,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid .h3Title,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list .title,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list .title,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list .title,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list .h3Title ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list .h3Title ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list .h3Title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid .infoLine,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid .infoLine,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid .infoLine,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list .infoLine ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list .infoLine ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list .infoLine {
+  margin-block-start: 6px;
+  font-size: 12px;
+  color: var(--yt-text-secondary);
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .uploadedTime,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .uploadedTime,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .uploadedTime,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .description,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .description,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .description,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .videoTagLine,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .videoTagLine,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .videoTagLine,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .restArea,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .restArea,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .restArea,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .playlistIcons,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .playlistIcons,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .playlistIcons,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .videoWatched ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .videoWatched ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .videoWatched {
+  display: none;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .buttonStack,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .buttonStack,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .buttonStack,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .optionsButton ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .optionsButton ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .optionsButton {
+  opacity: 1;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .optionsButton .iconButton ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .optionsButton .iconButton ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .optionsButton .iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--yt-text) !important;
+}
+
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .optionsButton .iconButton:hover,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .optionsButton .iconButton:hover,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .optionsButton .iconButton:hover,
+body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .optionsButton .iconButton:focus-visible ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .optionsButton .iconButton:focus-visible ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .optionsButton .iconButton:focus-visible {
+  background-color: var(--yt-chip) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .optionsButton ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .optionsButton ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .optionsButton {
+    opacity: 0;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item:hover .optionsButton,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item:hover .optionsButton,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item:hover .optionsButton,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item:focus-within .optionsButton ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item:focus-within .optionsButton ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item:focus-within .optionsButton {
+    opacity: 1;
+  }
+}
+
+@media only screen and (width <= 1100px) {
+  body.customThemes[data-yt-route="history"] .routerView .ft-card ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > h2,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-input-component,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-input-component,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-input-component,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .yt-history-chips,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .yt-history-chips,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .yt-history-chips,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .grid,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .list,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .list,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .list,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-flex-box,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-flex-box,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-flex-box,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .yt-history-aside,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .yt-history-aside,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .yt-history-aside,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-auto-load-next-page-wrapper ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-auto-load-next-page-wrapper ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-auto-load-next-page-wrapper {
+    flex: 1 1 auto;
+    inline-size: 100%;
+    max-inline-size: none;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > h2 ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2 ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2 {
+    order: 1;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .yt-history-chips ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .yt-history-chips ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .yt-history-chips {
+    order: 2;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-input-component ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-input-component ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-input-component {
+    order: 3;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .optionsRow ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .optionsRow ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .optionsRow {
+    order: 4;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .yt-history-aside ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .yt-history-aside ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .yt-history-aside {
+    order: 5;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .grid,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .list,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .list,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .list,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-flex-box ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-flex-box ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-flex-box {
+    order: 6;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > .ft-auto-load-next-page-wrapper ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > .ft-auto-load-next-page-wrapper ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > .ft-auto-load-next-page-wrapper {
+    order: 7;
+  }
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > h2,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card > h2[data-yt-heading]::after ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card > h2[data-yt-heading]::after ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) > h2[data-yt-heading]::after {
+    font-size: 28px;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.grid,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.grid,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.grid,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item.list ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item.list ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item.list {
+    grid-template-columns: 160px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .videoThumbnail ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .videoThumbnail ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .videoThumbnail {
+    inline-size: 160px !important;
+  }
+
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .title,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .title,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .title,
+  body.customThemes[data-yt-route="history"] .routerView .ft-card .ft-list-item .h3Title ,
+body.customThemes[data-ftui-page="history"] .routerView .ft-card .ft-list-item .h3Title ,
+body.customThemes .routerView .ft-card:has(> h2):has(> .optionsRow) .ft-list-item .h3Title {
+    font-size: 14px;
+  }
+}
+
+body.customThemes .ft-list-item.grid .title,
+body.customThemes .ft-list-item.grid .h3Title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.customThemes .ft-list-item.grid .infoLine {
+  font-size: 14px;
+  color: var(--yt-text-secondary);
+  margin-block-start: 4px;
+  line-height: 1.4;
+}
+
+body.customThemes .ft-list-item.list .title,
+body.customThemes .ft-list-item.list .h3Title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+body.customThemes .ft-list-item.recommendation,
+body.customThemes .ft-list-item.watchPlaylistItem {
+  position: relative;
+  isolation: isolate;
+  padding-block: 0;
+  padding-inline: 0;
+  margin-block-end: 8px;
+  border-radius: 12px;
+}
+
+body.customThemes .ft-list-item.recommendation::before,
+body.customThemes .ft-list-item.watchPlaylistItem::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 12px;
+  background-color: var(--yt-chip);
+  transform: scale(0.96);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition:
+    transform 0.1s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.customThemes .ft-list-item.recommendation .videoThumbnail,
+body.customThemes .ft-list-item.recommendation .info,
+body.customThemes .ft-list-item.watchPlaylistItem .videoThumbnail,
+body.customThemes .ft-list-item.watchPlaylistItem .info {
+  position: relative;
+  z-index: 1;
+}
+
+body.customThemes .ft-list-item.recommendation .title,
+body.customThemes .ft-list-item.recommendation .h3Title,
+body.customThemes .ft-list-item.watchPlaylistItem .title,
+body.customThemes .ft-list-item.watchPlaylistItem .h3Title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.customThemes .ft-list-item.recommendation .infoLine,
+body.customThemes .ft-list-item.watchPlaylistItem .infoLine {
+  font-size: 12px;
+  margin-block-start: 4px;
+}
+
+body.customThemes .watchVideoRecommendations {
+  container-type: inline-size;
+  container-name: yt-recs;
+  padding-inline: 0;
+}
+
+body.customThemes .ft-list-item.recommendation.list .videoThumbnail {
+  display: grid;
+  inline-size: 168px;
+  max-inline-size: 168px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-inline-end: 8px;
+}
+
+body.customThemes .ft-list-item.recommendation .info {
+  min-inline-size: 0;
+}
+
+body.customThemes .ft-list-item.recommendation .thumbnailLink {
+  display: block;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+body.customThemes .ft-list-item.recommendation .thumbnailImage {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+body.customThemes .videoTag {
+  background-color: var(--yt-chip);
+  border-radius: 4px;
+  color: var(--yt-text-secondary);
+}
+
+body.customThemes .getNextPage {
+  background-color: transparent;
+  border: 1px solid var(--yt-separator);
+  border-radius: 18px;
+  color: var(--yt-link);
+  font-weight: 500;
+  max-inline-size: 480px;
+  margin-inline: auto;
+}
+
+body.customThemes .getNextPage:hover,
+body.customThemes .getNextPage:focus {
+  background-color: rgb(62 166 255 / 10%);
+  color: var(--yt-link);
+}
+
+/* -------- Watch page -------- */
+
+body.customThemes .videoLayout {
+  --yt-watch-sidebar: 402px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media only screen and (width >= 1051px) {
+  body.customThemes .videoLayout:not(.noSidebar):not(.isLoading) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(280px, var(--yt-watch-sidebar));
+    column-gap: 24px;
+  }
+
+  body.customThemes .videoLayout:not(.noSidebar):not(.isLoading) .sidebarArea {
+    min-inline-size: 0;
+    max-inline-size: var(--yt-watch-sidebar);
+  }
+
+  body.customThemes .videoLayout:not(.noSidebar):not(.isLoading) .watchVideoRecommendations,
+  body.customThemes .videoLayout:not(.noSidebar):not(.isLoading) .theatreRecommendations,
+  body.customThemes .videoLayout:not(.noSidebar):not(.isLoading) .watchVideoPlaylist,
+  body.customThemes .videoLayout:not(.noSidebar):not(.isLoading) .watchVideoSidebar {
+    margin-inline: 0;
+  }
+}
+
+@media only screen and (width >= 1351px) {
+  body.customThemes .videoLayout:not(.noSidebar):not(.isLoading):not(.useTheatreMode) .videoArea .videoPlayer {
+    max-inline-size: 100%;
+    margin-inline: 0;
+  }
+}
+
+body.customThemes .videoLayout.noSidebar,
+body.customThemes .videoLayout.isLoading {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media only screen and (width <= 1050px) {
+  body.customThemes .videoLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.customThemes .infoArea,
+body.customThemes .sidebarArea,
+body.customThemes .videoArea {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+body.customThemes .infoArea .ft-card,
+body.customThemes .infoArea .card,
+body.customThemes .watchVideo,
+body.customThemes .videoDescription {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+body.customThemes .watchVideoInfo,
+body.customThemes .infoArea .watchVideoInfo.ft-card,
+body.customThemes .infoArea .watchVideoInfo.card {
+  position: relative;
+  z-index: 3;
+  overflow: visible;
+}
+
+body.customThemes .videoDescription {
+  overflow-x: hidden;
+}
+
+body.customThemes .videoPlayer {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.customThemes .videoLayout .videoArea .videoAreaMargin {
+  margin-block: 0 0;
+}
+
+body.customThemes .watchVideoInfo {
+  background-color: transparent;
+  padding-block: 12px 4px;
+  padding-inline: 0;
+  gap: 8px;
+}
+
+body.customThemes .watchVideoInfo > :first-child {
+  order: 0;
+}
+
+body.customThemes .watchVideoInfo .videoButtons {
+  order: 1;
+}
+
+body.customThemes .watchVideoInfo .videoMetrics {
+  order: 2;
+  color: var(--yt-text-secondary);
+  font-size: 14px;
+}
+
+body.customThemes .videoTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+body.customThemes .watchVideoInfo .channelName,
+body.customThemes .watchVideoInfo a.channelName,
+body.customThemes .watchVideoInfo a.channelName:link,
+body.customThemes .watchVideoInfo a.channelName:visited {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--yt-text) !important;
+  margin: 0;
+  inset-block-start: 0;
+}
+
+body.customThemes .watchVideoInfo .yt-subscriber-count {
+  color: var(--yt-text-secondary);
+  font-size: 12px;
+}
+
+body.customThemes .watchVideoInfo .profileRow {
+  gap: 12px;
+}
+
+body.customThemes .watchVideoInfo .channelThumbnail {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+body.customThemes .watchVideoInfo .ftSubscribeButton {
+  flex-shrink: 0;
+}
+
+body.customThemes .likeSection {
+  color: var(--yt-text-secondary);
+}
+
+body.customThemes .watchVideoRecommendations h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-block: 0 8px;
+}
+
+body.customThemes .ft-card.videoDescription,
+body.customThemes .infoArea .ft-card.videoDescription,
+body.customThemes .infoArea .videoDescription {
+  background-color: var(--yt-chip);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+}
+
+body.customThemes .videoDescription .description {
+  font-size: 14px;
+}
+
+body.customThemes .videoDescription.short .descriptionStatus {
+  background: linear-gradient(270deg, var(--yt-chip) 75%, transparent 100%);
+  color: var(--yt-text);
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: lowercase;
+  font-size: 13px;
+}
+
+body.customThemes .descriptionStatus {
+  color: var(--yt-text);
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+body.customThemes .getCommentsTitle,
+body.customThemes .getMoreComments {
+  color: var(--yt-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+body.customThemes .watchVideoPlaylist,
+body.customThemes .watchVideoRecommendations {
+  background-color: transparent;
+  overflow: visible;
+}
+
+body.customThemes .playlistItem:hover {
+  background-color: var(--yt-chip);
+  border-radius: 8px;
+}
+
+body.customThemes .playlistProgressBarFill,
+body.customThemes .progressBarTick.current {
+  background-color: var(--yt-red);
+}
+
+/* -------- Comments / channel -------- */
+
+body.customThemes .watchVideo.ft-card:has(> .commentsTitle),
+body.customThemes .watchVideo.card:has(> .commentsTitle),
+body.customThemes .watchVideo.ft-card:has(> .getCommentsTitle),
+body.customThemes .watchVideo.card:has(> .getCommentsTitle) {
+  padding-inline: 0;
+  padding-block: 8px 24px;
+}
+
+body.customThemes .commentsTitle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding-block: 0 24px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--yt-text);
+  vertical-align: middle;
+}
+
+body.customThemes .hideComments {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-inline-start: 4px;
+  color: var(--yt-text-secondary) !important;
+  text-decoration: none;
+}
+
+body.customThemes .hideComments:hover {
+  color: var(--yt-text) !important;
+}
+
+body.customThemes .commentSort.select {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  float: none !important;
+  inline-size: auto !important;
+  max-inline-size: none;
+  min-block-size: 36px;
+  margin: 0 0 24px 8px !important;
+  padding: 0;
+  vertical-align: middle;
+  border-radius: 18px;
+}
+
+body.customThemes .commentSort:hover {
+  background-color: var(--yt-chip);
+}
+
+body.customThemes .commentSort .select-text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 18px;
+}
+
+body.customThemes .commentSort .select-label {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--yt-text);
+  pointer-events: none;
+  inset: auto;
+}
+
+body.customThemes .commentSort .select-text:focus ~ .select-label,
+body.customThemes .commentSort .select-text:valid ~ .select-label {
+  inset-block-start: auto;
+  font-size: 14px;
+  color: var(--yt-text);
+}
+
+body.customThemes .commentSort .select-icon {
+  color: transparent !important;
+  fill: transparent !important;
+  inline-size: 24px;
+  block-size: 24px;
+  background-color: var(--yt-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 6H3V5h18zm-6 5H3v1h12zm-6 6H3v1h6z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 6H3V5h18zm-6 5H3v1h12zm-6 6H3v1h6z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+}
+
+body.customThemes .commentSort .select-icon * {
+  opacity: 0;
+}
+
+body.customThemes .commentSort .iconSelect,
+body.customThemes .commentSort .select-bar,
+body.customThemes .commentSort .select-highlight {
+  display: none;
+}
+
+body.customThemes .comment {
+  --comment-thumb-size: 40px;
+  --comment-thumb-font-size: 16px;
+  --comment-padding-block: 12px;
+  --comment-padding-inline: 0;
+  --thread-line-padding-block: 0;
+  --thread-line-padding-inline: 0;
+
+  display: grid;
+  grid-template-columns: var(--comment-thumb-size) minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 0;
+  padding-block: 16px 4px;
+  padding-inline: 0;
+  align-items: start;
+  overflow: visible;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+body.customThemes .commentReplies .comment {
+  --comment-thumb-size: 24px;
+  --comment-thumb-font-size: 12px;
+
+  padding-block: 12px 4px;
+  padding-inline: 0;
+}
+
+body.customThemes .comment > a:has(> .commentThumbnail),
+body.customThemes .comment > a:has(> .commentThumbnailHidden),
+body.customThemes .comment > a:has(> .commentThumbnail):link,
+body.customThemes .comment > a:has(> .commentThumbnail):visited,
+body.customThemes .comment > a:has(> .commentThumbnailHidden):link,
+body.customThemes .comment > a:has(> .commentThumbnailHidden):visited,
+body.customThemes .comment > div:has(> .commentThumbnail),
+body.customThemes .comment > div:has(> .commentThumbnailHidden) {
+  grid-column: 1;
+  grid-row: 1 / span 50;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  inline-size: var(--comment-thumb-size);
+  block-size: var(--comment-thumb-size);
+  border-radius: 50%;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+body.customThemes .comment:has(> .commentPinned) > a:has(> .commentThumbnail),
+body.customThemes .comment:has(> .commentPinned) > a:has(> .commentThumbnailHidden),
+body.customThemes .comment:has(> .commentPinned) > div:has(> .commentThumbnail),
+body.customThemes .comment:has(> .commentPinned) > div:has(> .commentThumbnailHidden) {
+  grid-row: 2 / span 50;
+}
+
+body.customThemes .commentThumbnail,
+body.customThemes .commentThumbnailHidden {
+  float: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  block-size: var(--comment-thumb-size);
+  inline-size: var(--comment-thumb-size);
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+body.customThemes .commentThumbnailHidden {
+  background-color: var(--yt-avatar, #6d4c41);
+  color: #fff !important;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  font-size: var(--comment-thumb-font-size);
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  -webkit-text-fill-color: #fff;
+}
+
+body.customThemes .comment > .commentPinned,
+body.customThemes .comment > .commentAuthorWrapper,
+body.customThemes .comment > .commentText,
+body.customThemes .comment > .commentLikeCount,
+body.customThemes .comment > .commentReplies {
+  grid-column: 2 !important;
+  grid-row: auto !important;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-inline-start: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body.customThemes .comment::before,
+body.customThemes .commentReplies > .comment::before,
+body.customThemes .commentReplies > .comment::after,
+body.customThemes .commentReplies > *:last-child::after,
+body.customThemes .showMoreReplies::before,
+body.customThemes .loadingMoreReplies::before {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+}
+
+body.customThemes .comment > .commentReplies,
+body.customThemes .commentReplies {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-column: 2 !important;
+  grid-row: auto !important;
+  align-self: stretch;
+  margin-inline-start: 0 !important;
+  padding-block-start: 4px;
+  inline-size: 100% !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+body.customThemes .commentReplies > .comment {
+  display: grid !important;
+  grid-template-columns: var(--comment-thumb-size) minmax(0, 1fr) !important;
+  min-block-size: min-content !important;
+  block-size: auto !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  inline-size: 100% !important;
+  max-inline-size: 100%;
+  border-radius: 0 !important;
+}
+
+body.customThemes .commentPinned {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--yt-text-secondary);
+}
+
+body.customThemes .commentAuthorWrapper {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+body.customThemes .commentAuthor,
+body.customThemes a.commentAuthor,
+body.customThemes a.commentAuthor:link,
+body.customThemes a.commentAuthor:visited {
+  display: inline-block !important;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--yt-text) !important;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.customThemes .commentAuthor:hover,
+body.customThemes a.commentAuthor:hover {
+  color: var(--yt-text) !important;
+  text-decoration: none;
+}
+
+body.customThemes .commentAuthor.commentOwner,
+body.customThemes a.commentAuthor.commentOwner {
+  display: inline-block !important;
+  max-inline-size: 100%;
+  background-color: var(--yt-chip);
+  color: var(--yt-text) !important;
+  border-radius: 12px;
+  padding-block: 1px;
+  padding-inline: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  vertical-align: baseline;
+}
+
+body.customThemes .commentDate {
+  flex-shrink: 0;
+  margin-inline-start: 0;
+  color: var(--yt-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+body.customThemes .commentMemberIcon,
+body.customThemes .commentSubscribedIcon {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+body.customThemes .commentText {
+  margin: 2px 0 0 !important;
+  padding: 0;
+  min-inline-size: 0;
+  color: var(--yt-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+body.customThemes .comment > .commentAuthorWrapper + .commentText {
+  margin-block-start: 2px !important;
+}
+
+body.customThemes .commentText a,
+body.customThemes .commentText a:link,
+body.customThemes .commentText a:visited {
+  color: var(--yt-link);
+  text-decoration: none;
+}
+
+body.customThemes .commentLikeCount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 2px;
+  row-gap: 4px;
+  margin: 8px 0 0;
+  color: var(--yt-text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  min-block-size: 36px;
+}
+
+body.customThemes .commentLikeCount > svg {
+  display: inline-flex;
+  flex-shrink: 0;
+  box-sizing: content-box;
+  inline-size: 22px;
+  block-size: 22px;
+  padding-block: 7px;
+  padding-inline: 7px 0;
+  border-radius: 50%;
+  color: transparent !important;
+  fill: transparent !important;
+  background-color: var(--yt-text);
+  vertical-align: middle;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.77 11h-4.23l1.52-4.94C16.38 5.03 15.54 4 14.38 4c-.58 0-1.14.24-1.52.65L7 11H3v10h4h1h9.43c1.06 0 1.98-.67 2.19-1.61l1.34-6C21.23 12.15 20.18 11 18.77 11zM7 20H4v-8h3v8zm12.98-6.83-1.34 6c-.1.48-.61.83-1.21.83H8v-8.61l5.6-6.06A.71.71 0 0 1 14.38 5c.26 0 .5.11.63.3.07.1.15.26.09.47l-1.52 4.94L13.18 12h1.35h4.23c.41 0 .8.17 1.03.46.23.29.36.54.29.85z'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.77 11h-4.23l1.52-4.94C16.38 5.03 15.54 4 14.38 4c-.58 0-1.14.24-1.52.65L7 11H3v10h4h1h9.43c1.06 0 1.98-.67 2.19-1.61l1.34-6C21.23 12.15 20.18 11 18.77 11zM7 20H4v-8h3v8zm12.98-6.83-1.34 6c-.1.48-.61.83-1.21.83H8v-8.61l5.6-6.06A.71.71 0 0 1 14.38 5c.26 0 .5.11.63.3.07.1.15.26.09.47l-1.52 4.94L13.18 12h1.35h4.23c.41 0 .8.17 1.03.46.23.29.36.54.29.85z'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+}
+
+body.customThemes .commentLikeCount > svg * {
+  opacity: 0;
+}
+
+body.customThemes .commentLikeCount > svg:hover {
+  opacity: 0.8;
+}
+
+body.customThemes .commentLikeCount .yt-comment-likes {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  color: var(--yt-text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+body.customThemes .commentLikeCount .yt-comment-dislike {
+  display: none !important;
+}
+
+body.customThemes .commentHeartBadge {
+  margin-inline-start: 4px;
+}
+
+body.customThemes .commentMoreReplies,
+body.customThemes .commentLoadingMoreReplies,
+body.customThemes .showMoreReplies,
+body.customThemes .loadingMoreReplies {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  margin: 4px 0 0;
+  margin-inline-start: 0 !important;
+  padding-block: 8px;
+  padding-inline: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--yt-link) !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none !important;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+body.customThemes .commentMoreReplies:hover,
+body.customThemes .showMoreReplies:hover {
+  background: none;
+}
+
+body.customThemes .commentMoreReplies > span,
+body.customThemes .showMoreReplies > span {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: inherit;
+}
+
+body.customThemes .commentMoreReplies::after,
+body.customThemes .showMoreReplies::after {
+  content: '' !important;
+  display: block !important;
+  flex-shrink: 0;
+  inline-size: 18px;
+  block-size: 18px;
+  background-color: var(--yt-link);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15.7 5.6 9.4l.7-.7 5.6 5.6 5.6-5.6.7.7z'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15.7 5.6 9.4l.7-.7 5.6 5.6 5.6-5.6.7.7z'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+body.customThemes .comment:has(> .commentReplies) > .commentLikeCount .commentMoreReplies::after {
+  transform: rotate(180deg);
+}
+
+body.customThemes .getMoreComments {
+  padding-block: 12px;
+  text-align: start;
+  color: var(--yt-link);
+  font-weight: 500;
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes .comment {
+    --comment-thumb-size: 32px;
+    --comment-thumb-font-size: 14px;
+
+    margin-inline: 0;
+    column-gap: 12px;
+  }
+
+  body.customThemes .commentReplies .comment {
+    --comment-thumb-size: 24px;
+  }
+
+  body.customThemes .commentSort.select {
+    display: flex;
+    margin-inline-start: 0 !important;
+  }
+}
+
+body.customThemes .infoContainer {
+  background-color: transparent;
+}
+
+body.customThemes .tab {
+  color: var(--yt-text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+  border-block-end: 2px solid transparent;
+  padding-block: 12px;
+  text-transform: none;
+}
+
+body.customThemes .tab:hover {
+  font-weight: 500;
+  color: var(--yt-text);
+}
+
+body.customThemes .selectedTab,
+body.customThemes .tab.selectedTab {
+  color: var(--yt-text);
+  border-block-end: 2px solid var(--yt-text);
+  font-weight: 500;
+}
+
+body.customThemes .card > .tabs,
+body.customThemes .trendingInfoTabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin-block: 4px 16px;
+  color: var(--yt-text);
+}
+
+body.customThemes .card > .tabs .tab,
+body.customThemes .trendingInfoTabs .tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-block-size: 32px;
+  padding-block: 0;
+  padding-inline: 12px;
+  border: none;
+  border-block-end: none !important;
+  margin: 0;
+  border-radius: 999px;
+  background-color: var(--yt-chip);
+  color: var(--yt-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 32px;
+  white-space: nowrap;
+  align-self: auto;
+}
+
+body.customThemes .card > .tabs .tab:hover,
+body.customThemes .trendingInfoTabs .tab:hover {
+  background-color: var(--yt-chip-hover);
+  color: var(--yt-text);
+  font-weight: 500;
+}
+
+body.customThemes .card > .tabs .tab.selectedTab,
+body.customThemes .trendingInfoTabs .tab.selectedTab,
+body.customThemes .card > .tabs .selectedTab,
+body.customThemes .trendingInfoTabs .selectedTab {
+  background-color: var(--yt-chip-selected-bg);
+  color: var(--yt-chip-selected-text);
+  border-block-end: none !important;
+  font-weight: 500;
+}
+
+body.customThemes .card > .tabs .tab.selectedTab:hover,
+body.customThemes .trendingInfoTabs .tab.selectedTab:hover {
+  background-color: var(--yt-chip-selected-bg);
+  color: var(--yt-chip-selected-text);
+}
+
+body.customThemes .card > .tabs .tab .subscriptionIcon,
+body.customThemes .card > .tabs .tab svg,
+body.customThemes .trendingInfoTabs .tab .trendingIcon,
+body.customThemes .trendingInfoTabs .tab svg {
+  color: inherit !important;
+  font-size: 16px;
+}
+
+body.customThemes .trendingIcon,
+body.customThemes .subscriptionIcon,
+body.customThemes .headingIcon {
+  color: var(--yt-text);
+}
+
+body.customThemes .name {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+body.customThemes .bannerContainer {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.customThemes .channelDetails,
+body.customThemes .channelDetails.card {
+  inline-size: 100%;
+  max-inline-size: none;
+  padding: 0;
+}
+
+/* -------- Inputs / settings -------- */
+
+body.customThemes .ft-input,
+body.customThemes .select-text {
+  background-color: var(--yt-chip);
+  border-radius: 8px;
+  color: var(--yt-text);
+}
+
+body.customThemes .progressBar {
+  background-color: var(--yt-red);
+}
+
+/* -------- Scrollbars (YouTube) -------- */
+
+body.customThemes ::-webkit-scrollbar {
+  inline-size: 12px !important;
+  block-size: 12px !important;
+}
+
+body.customThemes ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.customThemes ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+body.customThemes ::-webkit-scrollbar-button {
+  display: none;
+  inline-size: 0;
+  block-size: 0;
+}
+
+body.customThemes ::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color) !important;
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+body.customThemes ::-webkit-scrollbar-thumb:hover,
+body.customThemes ::-webkit-scrollbar-thumb:focus {
+  background-color: var(--scrollbar-color-hover) !important;
+  border: 3px solid transparent !important;
+  background-clip: padding-box;
+}
+
+/* -------- Player extras -------- */
+
+body.customThemes .chapterTimestamp {
+  background-color: var(--yt-chip);
+  color: var(--yt-text);
+}
+
+body.customThemes .chapter.current .chapterThumbnail {
+  border-color: var(--yt-text);
+}
+
+body.customThemes .ftVideoPlayer:fullscreen,
+body.customThemes .fullWindow .videoPlayer,
+body.customThemes .playerFullWindow .videoPlayer {
+  border-radius: 0;
+}
+
+/* -------- Subscriptions / feed refresh: icon only -------- */
+
+body.customThemes .floatingRefreshSection {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  inline-size: auto !important;
+  inset-inline-end: 6px;
+  padding: 8px 0 !important;
+  justify-content: flex-end !important;
+  pointer-events: none;
+}
+
+body.customThemes .floatingRefreshSection .lastRefreshTimestamp {
+  display: none !important;
+}
+
+body.customThemes .floatingRefreshSection .refreshButton {
+  pointer-events: auto;
+}
+
+body.customThemes .floatingRefreshSection .refreshButton .iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0 !important;
+}
+
+/* -------- Liked (plugin page): History-style rows, never grid-card chrome -------- */
+
+body.customThemes .ft-likes-page .yt-history-chips,
+body.customThemes .ft-likes-page .yt-history-day,
+body.customThemes .ft-likes-page .yt-history-aside,
+body.customThemes .ft-likes-page .yt-history-tools,
+body.customThemes .ft-likes-page .yt-playlist-meta {
+  display: none !important;
+}
+
+body.customThemes .ft-likes-page .ft-likes-card {
+  --yt-history-aside: 0;
+  display: block !important;
+  flex-flow: unset !important;
+  align-items: stretch !important;
+  column-gap: 0 !important;
+  inline-size: 100% !important;
+  max-inline-size: 1096px !important;
+  margin-inline: auto !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.customThemes .ft-likes-page .ft-likes-tabs {
+  display: flex;
+  justify-content: flex-start;
+  gap: 24px;
+  margin-block: 0 16px;
+  border-block-end: 1px solid var(--yt-separator);
+}
+
+body.customThemes .ft-likes-page .ft-likes-tab {
+  padding-block: 12px;
+  padding-inline: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body.customThemes .ft-likes-page .ft-likes-card > .grid,
+body.customThemes .ft-likes-page .grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  justify-content: start !important;
+  align-items: stretch !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+body.customThemes .ft-likes-page .ft-list-item,
+body.customThemes .ft-likes-page .ft-list-item.grid,
+body.customThemes .ft-likes-page .ft-list-item.list,
+body.customThemes .ft-likes-page .ft-list-item.watched {
+  position: relative;
+  isolation: isolate;
+  display: grid !important;
+  grid-template: none !important;
+  grid-template-columns: 246px minmax(0, 1fr) !important;
+  grid-template-rows: auto !important;
+  column-gap: 16px !important;
+  flex-direction: unset !important;
+  align-items: start !important;
+  align-self: start !important;
+  height: auto !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background-color: transparent !important;
+  border-radius: 12px;
+}
+
+body.customThemes .ft-likes-page .ft-list-item.grid::before,
+body.customThemes .ft-likes-page .ft-list-item.list::before {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 16px;
+  background-color: var(--yt-chip);
+  transform: none;
+  opacity: 0;
+  transition: opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.customThemes .ft-likes-page .ft-list-item.grid:hover,
+  body.customThemes .ft-likes-page .ft-list-item.list:hover {
+    z-index: 2;
+  }
+
+  body.customThemes .ft-likes-page .ft-list-item.grid:hover::before,
+  body.customThemes .ft-likes-page .ft-list-item.list:hover::before {
+    opacity: 1;
+  }
+}
+
+body.customThemes .ft-likes-page .ft-list-item .videoThumbnail,
+body.customThemes .ft-likes-page .ft-list-item .info {
+  position: relative;
+  z-index: 1;
+}
+
+body.customThemes .ft-likes-page .ft-list-item .videoThumbnail,
+body.customThemes .ft-likes-page .ft-list-item.grid .videoThumbnail,
+body.customThemes .ft-likes-page .ft-list-item.list .videoThumbnail {
+  display: grid !important;
+  inline-size: 246px !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-block-end: 0 !important;
+}
+
+body.customThemes .ft-likes-page .ft-list-item .thumbnailLink,
+body.customThemes .ft-likes-page .ft-list-item .thumbnailImage {
+  inline-size: 100% !important;
+  max-inline-size: none !important;
+  border-radius: 12px;
+}
+
+body.customThemes .ft-likes-page .ft-list-item .thumbnailImage {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+body.customThemes .ft-likes-page .ft-list-item .info {
+  display: flex !important;
+  flex: none !important;
+  flex-direction: column !important;
+  align-self: start !important;
+  min-inline-size: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-block-end: 0 !important;
+}
+
+body.customThemes .ft-likes-page .ft-list-item .title,
+body.customThemes .ft-likes-page .ft-list-item .h3Title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+body.customThemes .ft-likes-page .ft-list-item .infoLine {
+  margin-block-start: 6px;
+  font-size: 12px;
+  color: var(--yt-text-secondary);
+}
+
+@media only screen and (width <= 680px) {
+  body.customThemes .ft-likes-page .ft-list-item,
+  body.customThemes .ft-likes-page .ft-list-item.grid,
+  body.customThemes .ft-likes-page .ft-list-item.list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body.customThemes .ft-likes-page .ft-list-item .videoThumbnail,
+  body.customThemes .ft-likes-page .ft-list-item.grid .videoThumbnail,
+  body.customThemes .ft-likes-page .ft-list-item.list .videoThumbnail {
+    inline-size: 100% !important;
+  }
+}

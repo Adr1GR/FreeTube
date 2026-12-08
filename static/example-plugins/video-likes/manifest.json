@@ -1,0 +1,8 @@
+{
+  "name": "Video Likes",
+  "version": "1.1.2",
+  "author": "Tweaked FreeTube",
+  "description": "Like or dislike videos from the watch page. Open Liked in the side nav to browse them, or switch to Disliked at the top.",
+  "depends": ["plugin-ui"],
+  "main": "index.js"
+}

@@ -1,0 +1,121 @@
+{
+  "name": "Anki Card Generator",
+  "version": "1.7.0",
+  "author": "Tweaked FreeTube",
+  "description": "Hover subtitles to pause, click a word, and send it to Anki as a card. Requires Anki with AnkiConnect.",
+  "depends": ["plugin-ui"],
+  "main": "index.js",
+  "settings": [
+    {
+      "id": "ankiUrl",
+      "type": "text",
+      "label": "AnkiConnect URL",
+      "description": "Anki must be open with the AnkiConnect add-on. Default is http://127.0.0.1:8765",
+      "placeholder": "http://127.0.0.1:8765",
+      "default": "http://127.0.0.1:8765"
+    },
+    {
+      "id": "apiKey",
+      "type": "text",
+      "label": "AnkiConnect API key",
+      "description": "Only needed if you set an API key in AnkiConnect.",
+      "placeholder": "Optional",
+      "default": ""
+    },
+    {
+      "id": "defaultDeck",
+      "type": "text",
+      "label": "Default deck",
+      "description": "Pre-selected when you open the card modal. Leave empty to use the last deck you added to.",
+      "placeholder": "Default",
+      "default": ""
+    },
+    {
+      "id": "defaultModel",
+      "type": "text",
+      "label": "Default note type",
+      "description": "The plugin creates a FreeTube note type (Front, Back, Extra) with a styled card. Leave this as FreeTube unless you want another Anki type.",
+      "placeholder": "FreeTube",
+      "default": "FreeTube"
+    },
+    {
+      "id": "targetLanguage",
+      "type": "select",
+      "label": "Translate to",
+      "description": "The clicked word is translated into this language (Meaning). You can also translate the full subtitle line (Sentence translation).",
+      "default": "es",
+      "options": [
+        { "value": "ar", "label": "Arabic" },
+        { "value": "bn", "label": "Bengali" },
+        { "value": "ca", "label": "Catalan" },
+        { "value": "zh-CN", "label": "Chinese (Simplified)" },
+        { "value": "zh-TW", "label": "Chinese (Traditional)" },
+        { "value": "cs", "label": "Czech" },
+        { "value": "da", "label": "Danish" },
+        { "value": "nl", "label": "Dutch" },
+        { "value": "en", "label": "English" },
+        { "value": "fi", "label": "Finnish" },
+        { "value": "fr", "label": "French" },
+        { "value": "de", "label": "German" },
+        { "value": "el", "label": "Greek" },
+        { "value": "he", "label": "Hebrew" },
+        { "value": "hi", "label": "Hindi" },
+        { "value": "hu", "label": "Hungarian" },
+        { "value": "id", "label": "Indonesian" },
+        { "value": "it", "label": "Italian" },
+        { "value": "ja", "label": "Japanese" },
+        { "value": "ko", "label": "Korean" },
+        { "value": "ms", "label": "Malay" },
+        { "value": "no", "label": "Norwegian" },
+        { "value": "pl", "label": "Polish" },
+        { "value": "pt", "label": "Portuguese" },
+        { "value": "ro", "label": "Romanian" },
+        { "value": "ru", "label": "Russian" },
+        { "value": "es", "label": "Spanish" },
+        { "value": "sv", "label": "Swedish" },
+        { "value": "tl", "label": "Tagalog" },
+        { "value": "th", "label": "Thai" },
+        { "value": "tr", "label": "Turkish" },
+        { "value": "uk", "label": "Ukrainian" },
+        { "value": "vi", "label": "Vietnamese" }
+      ]
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "label": "Tags",
+      "description": "Space-separated tags added to every card.",
+      "placeholder": "freetube",
+      "default": "freetube"
+    },
+    {
+      "id": "addFurigana",
+      "type": "toggle",
+      "label": "Add furigana to Japanese",
+      "description": "Shows hiragana readings above kanji. The word on the question side stays without furigana; the answer, and the example sentence, show readings.",
+      "default": true
+    },
+    {
+      "id": "includeClip",
+      "type": "toggle",
+      "label": "Attach a short video clip",
+      "description": "Records a clip around the current position: 75% before and 25% after. Default length is 4 seconds (~720p).",
+      "default": true
+    },
+    {
+      "id": "clipDurationSeconds",
+      "type": "number",
+      "label": "Default clip length (seconds)",
+      "description": "Used when you open the card modal. You can still change it per card. The clip covers 75% before and 25% after the current position. Default is 4.",
+      "default": 4,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "id": "pauseOnHover",
+      "type": "toggle",
+      "label": "Pause video while hovering subtitles",
+      "default": true
+    }
+  ]
+}

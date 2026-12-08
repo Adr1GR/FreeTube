@@ -1,0 +1,15 @@
+body.customThemes .card,
+body.customThemes .ft-card,
+body.customThemes .sectionBody,
+body.customThemes button,
+body.customThemes input,
+body.customThemes textarea,
+body.customThemes select,
+body.customThemes img {
+  border-radius: 16px !important;
+}
+
+body.customThemes .topBar,
+body.customThemes .sideNav {
+  border-radius: 0 !important;
+}

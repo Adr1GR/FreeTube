@@ -1,0 +1,8 @@
+{
+  "name": "YouTube Theme Plugin",
+  "version": "1.1.15",
+  "author": "FreeTube",
+  "description": "Companion for the YouTube theme: channel row on watch, pill-shaped action buttons, YouTube-style comments, Playlists, and History pages.",
+  "depends": ["plugin-ui"],
+  "main": "index.js"
+}

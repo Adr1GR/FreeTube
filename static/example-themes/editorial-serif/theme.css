@@ -1,0 +1,16 @@
+body.customThemes,
+body.customThemes button,
+body.customThemes input,
+body.customThemes textarea,
+body.customThemes select {
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif !important;
+}
+
+body.customThemes h1,
+body.customThemes h2,
+body.customThemes h3,
+body.customThemes .title {
+  font-family: Palatino, Georgia, serif !important;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}

@@ -49,7 +49,19 @@ const IpcChannels = {
   WRITE_TO_DEFAULT_FOLDER: 'write-to-default-folder',
 
   OPEN_IN_EXTERNAL_PLAYER: 'open-in-external-player',
-  OPEN_IN_EXTERNAL_PLAYER_RESULT: 'open-in-external-player-result'
+  OPEN_IN_EXTERNAL_PLAYER_RESULT: 'open-in-external-player-result',
+
+  GET_PLUGINS: 'get-plugins',
+  GET_PLUGIN_CODE: 'get-plugin-code',
+  GET_PLUGIN_STORAGE: 'get-plugin-storage',
+  SET_PLUGIN_STORAGE: 'set-plugin-storage',
+  GET_PLUGINS_DIRECTORY: 'get-plugins-directory',
+  OPEN_PLUGINS_FOLDER: 'open-plugins-folder',
+
+  GET_THEMES: 'get-themes',
+  GET_THEME_CODE: 'get-theme-code',
+  GET_THEMES_DIRECTORY: 'get-themes-directory',
+  OPEN_THEMES_FOLDER: 'open-themes-folder'
 }
 
 const DBActions = {

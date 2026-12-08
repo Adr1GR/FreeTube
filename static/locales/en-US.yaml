@@ -331,6 +331,19 @@ Settings:
     UI Scale: UI Scale
     Hide Side Bar Labels: Hide Side Bar Labels
     Hide FreeTube Header Logo: Hide FreeTube Header Logo
+    Custom Theme Warning: Custom themes can include CSS and JavaScript. Only enable themes you wrote or fully trust.
+    Open Themes Folder: Open Themes Folder
+    Refresh: Refresh
+    No Themes Found: No themes found. Add a theme folder or a .theme.css file to the themes directory, then refresh.
+    Enabled: Enabled
+    Disabled: Disabled
+    Theme enabled: '{theme} enabled'
+    Theme disabled: '{theme} disabled'
+    Theme failed to start: 'Theme "{theme}" failed to start'
+    Could not open themes folder: 'Could not open the themes folder. Path: {path}'
+    Move Up: Move up
+    Move Down: Move down
+    Layer: Layer {n}
     Base Theme:
       Base Theme: Base Theme
       Black: Black
@@ -711,6 +724,30 @@ Settings:
     Warning: These settings are experimental, they may cause crashes while enabled. Making backups is highly recommended. Use at your own risk!
     Replace HTTP Cache: Replace HTTP Cache
     Disable Hardware Acceleration: Disable Hardware Acceleration
+  Plugin Settings:
+    Plugin Settings: Plugins
+    Warning: Plugins run JavaScript inside FreeTube. Only enable plugins you wrote or fully trust. A malicious plugin can read your data.
+    Open Plugins Folder: Open Plugins Folder
+    Refresh: Refresh
+    No Plugins Found: No plugins found. Add a plugin folder or a .plugin.js file to the plugins directory, then refresh.
+    Enabled: Enabled
+    Disabled: Disabled
+    Plugin enabled: '{plugin} enabled'
+    Plugin disabled: '{plugin} disabled'
+    Plugin failed to start: 'Plugin "{plugin}" failed to start'
+    Could not open plugins folder: 'Could not open the plugins folder. Path: {path}'
+    Configure: Configure
+    Could not save plugin settings: Could not save plugin settings
+    Add: Add
+    Move up: Move up
+    Move down: Move down
+    Remove: Remove
+    Nothing selected: Nothing selected
+    Dependency: Dependency
+    Missing dependency: 'Needs {plugin} (not installed)'
+    Disabled dependency: 'Needs {plugin} (disabled)'
+    Enabled dependency: '{plugin} enabled as a required dependency'
+    Used by: 'Used by {plugins}'
   Password Dialog:
     Password: Password
     Enter Password To Unlock: Enter password to unlock settings
@@ -1144,6 +1181,8 @@ Tooltips:
   Experimental Settings:
     Replace HTTP Cache: Disables Electron's disk based HTTP cache and enables a custom in-memory image cache. Will lead to increased RAM usage.
     Disable Hardware Acceleration: Disables GPU hardware acceleration. May fix graphical issues, but will probably perform worse.
+  Plugin Settings:
+    Warning: Plugins are loaded from a folder on your computer and can change FreeTube, including reading subscriptions, history and settings.
   SponsorBlock Settings:
     UseDeArrowTitles: Replace video titles with user-submitted titles from DeArrow.
     UseDeArrowThumbnails: Replace video thumbnails with thumbnails from DeArrow.

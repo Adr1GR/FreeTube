@@ -1,0 +1,8 @@
+{
+  "name": "Editorial Serif",
+  "version": "1.0.0",
+  "author": "FreeTube",
+  "description": "Overlay that only changes fonts to a serif editorial look. Stack it above a full theme.",
+  "css": "theme.css",
+  "scheme": "dark"
+}

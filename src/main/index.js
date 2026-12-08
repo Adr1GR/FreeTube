@@ -31,6 +31,8 @@ import packageDetails from '../../package.json'
 import { handleOpenInExternalPlayer } from './externalPlayer'
 import { generatePoToken } from './poTokenGenerator'
 import { isFreeTubeUrl } from './utils'
+import { ensurePluginsDirectory, registerPluginIpcHandlers } from './plugins'
+import { ensureThemesDirectory, listThemes, registerThemeIpcHandlers } from './themes'
 
 const brotliDecompressAsync = promisify(brotliDecompress)
 
@@ -396,6 +398,13 @@ function runApp() {
   let proxyUrl
 
   app.on('ready', async (_, __) => {
+    ensurePluginsDirectory().catch((error) => {
+      console.error(error)
+    })
+    ensureThemesDirectory().catch((error) => {
+      console.error(error)
+    })
+
     if (process.platform === 'darwin') {
       const dockMenu = Menu.buildFromTemplate([
         {
@@ -787,11 +796,7 @@ function runApp() {
     }
 
     try {
-      const baseTheme = await baseHandlers.settings._findOne('baseTheme')
-
-      if (baseTheme?.value) {
-        updateThemeSource(baseTheme.value)
-      }
+      await applyNativeThemeFromSettings()
     } catch {}
 
     await createWindow()
@@ -952,63 +957,7 @@ function runApp() {
       searchQueryText = null
     } = { }) {
     // Syncing new window background to theme choice.
-    const windowBackground = await baseHandlers.settings._findOne('baseTheme').then((setting) => {
-      if (!setting) {
-        return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
-      }
-
-      // Determine window color to be shown (shown most prominently during initial app load)
-      // Uses the --bg-color for each corresponding theme
-      switch (setting.value) {
-        case 'dark':
-          return '#212121'
-        case 'light':
-          return '#f1f1f1'
-        case 'black':
-          return '#000000'
-        case 'dracula':
-          return '#282a36'
-        case 'catppuccin-mocha':
-          return '#1e1e2e'
-        case 'pastel-pink':
-          return '#ffd1dc'
-        case 'hot-pink':
-          return '#de1c85'
-        case 'nordic':
-          return '#2b2f3a'
-        case 'solarized-dark':
-          return '#002B36'
-        case 'solarized-light':
-          return '#fdf6e3'
-        case 'gruvbox-dark':
-          return '#282828'
-        case 'gruvbox-light':
-          return '#fbf1c7'
-        case 'catppuccin-frappe':
-          return '#303446'
-        case 'everforest-dark-hard':
-          return '#272e33'
-        case 'everforest-dark-medium':
-          return '#2d353b'
-        case 'everforest-dark-low':
-          return '#333c43'
-        case 'everforest-light-hard':
-          return '#fffbef'
-        case 'everforest-light-medium':
-          return '#fdf6e3'
-        case 'everforest-light-low':
-          return '#f3ead3'
-        case 'catppuccin-latte':
-          return '#eff1f5'
-        case 'system':
-        default:
-          return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
-      }
-    }).catch((error) => {
-      console.error(error)
-      // Default to nativeTheme settings if nothing is found.
-      return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
-    })
+    const windowBackground = await getWindowBackgroundColor()
 
     let savedBounds, savedMaximized, savedFullScreen
 
@@ -1257,6 +1206,9 @@ function runApp() {
 
     return newWindow
   }
+
+  registerPluginIpcHandlers()
+  registerThemeIpcHandlers()
 
   ipcMain.on(IpcChannels.APP_READY, (event) => {
     if (isFreeTubeUrl(event.senderFrame.url)) {
@@ -1693,6 +1645,145 @@ function runApp() {
           : 'system')
   }
 
+  /**
+   * @param {unknown} raw
+   * @returns {string[]}
+   */
+  function parseEnabledThemeIds(raw) {
+    try {
+      const parsed = JSON.parse(typeof raw === 'string' ? raw : '[]')
+      return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : []
+    } catch {
+      return []
+    }
+  }
+
+  /**
+   * @returns {Promise<{ scheme: 'dark' | 'light' | 'system', background: string } | null>}
+   */
+  async function getCustomThemeAppearance() {
+    const enabledSetting = await baseHandlers.settings._findOne('enabledCustomThemes')
+    const enabledIds = parseEnabledThemeIds(enabledSetting?.value)
+    if (enabledIds.length === 0) {
+      return null
+    }
+
+    const themes = await listThemes()
+
+    let scheme = ''
+    let background = ''
+
+    for (const id of enabledIds) {
+      const theme = themes.find((item) => item.id === id)
+      if (!theme) {
+        continue
+      }
+
+      if (theme.scheme === 'light' || theme.scheme === 'dark' || theme.scheme === 'system') {
+        scheme = theme.scheme
+      }
+
+      if (theme.background) {
+        background = theme.background
+      }
+    }
+
+    if (!scheme && !background) {
+      return null
+    }
+
+    return {
+      scheme,
+      background
+    }
+  }
+
+  async function applyNativeThemeFromSettings() {
+    try {
+      const custom = await getCustomThemeAppearance()
+      if (custom?.scheme) {
+        nativeTheme.themeSource = custom.scheme
+        return
+      }
+    } catch (error) {
+      console.error(error)
+    }
+
+    const baseTheme = await baseHandlers.settings._findOne('baseTheme')
+    if (baseTheme?.value) {
+      updateThemeSource(baseTheme.value)
+    }
+  }
+
+  async function getWindowBackgroundColor() {
+    try {
+      const custom = await getCustomThemeAppearance()
+      if (custom?.background) {
+        return custom.background
+      }
+    } catch (error) {
+      console.error(error)
+    }
+
+    try {
+      const setting = await baseHandlers.settings._findOne('baseTheme')
+      if (!setting) {
+        return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
+      }
+
+      // Determine window color to be shown (shown most prominently during initial app load)
+      // Uses the --bg-color for each corresponding theme
+      switch (setting.value) {
+        case 'dark':
+          return '#212121'
+        case 'light':
+          return '#f1f1f1'
+        case 'black':
+          return '#000000'
+        case 'dracula':
+          return '#282a36'
+        case 'catppuccin-mocha':
+          return '#1e1e2e'
+        case 'pastel-pink':
+          return '#ffd1dc'
+        case 'hot-pink':
+          return '#de1c85'
+        case 'nordic':
+          return '#2b2f3a'
+        case 'solarized-dark':
+          return '#002B36'
+        case 'solarized-light':
+          return '#fdf6e3'
+        case 'gruvbox-dark':
+          return '#282828'
+        case 'gruvbox-light':
+          return '#fbf1c7'
+        case 'catppuccin-frappe':
+          return '#303446'
+        case 'everforest-dark-hard':
+          return '#272e33'
+        case 'everforest-dark-medium':
+          return '#2d353b'
+        case 'everforest-dark-low':
+          return '#333c43'
+        case 'everforest-light-hard':
+          return '#fffbef'
+        case 'everforest-light-medium':
+          return '#fdf6e3'
+        case 'everforest-light-low':
+          return '#f3ead3'
+        case 'catppuccin-latte':
+          return '#eff1f5'
+        case 'system':
+        default:
+          return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
+      }
+    } catch (error) {
+      console.error(error)
+      return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
+    }
+  }
+
   // ************************************************* //
   // DB related IPC calls
   // *********** //
@@ -1743,7 +1834,8 @@ function runApp() {
               }
               break
             case 'baseTheme':
-              updateThemeSource(data.value)
+            case 'enabledCustomThemes':
+              await applyNativeThemeFromSettings()
               break
 
             default:

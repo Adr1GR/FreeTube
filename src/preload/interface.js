@@ -323,5 +323,74 @@ export default {
     ipcRenderer.on(IpcChannels.SYNC_SUBSCRIPTION_CACHE, (_, { event, data }) => {
       handler(event, data)
     })
+  },
+
+  /**
+   * @returns {Promise<object[]>}
+   */
+  getPlugins: () => {
+    return ipcRenderer.invoke(IpcChannels.GET_PLUGINS)
+  },
+
+  /**
+   * @param {string} pluginId
+   * @returns {Promise<{ id: string, manifest: object, source: string, css: string | null } | { error: string }>}
+   */
+  getPluginCode: (pluginId) => {
+    return ipcRenderer.invoke(IpcChannels.GET_PLUGIN_CODE, pluginId)
+  },
+
+  /**
+   * @param {string} pluginId
+   * @returns {Promise<object>}
+   */
+  getPluginStorage: (pluginId) => {
+    return ipcRenderer.invoke(IpcChannels.GET_PLUGIN_STORAGE, pluginId)
+  },
+
+  /**
+   * @param {string} pluginId
+   * @param {object} value
+   * @returns {Promise<boolean>}
+   */
+  setPluginStorage: (pluginId, value) => {
+    return ipcRenderer.invoke(IpcChannels.SET_PLUGIN_STORAGE, pluginId, value)
+  },
+
+  getPluginsDirectory: () => {
+    return ipcRenderer.invoke(IpcChannels.GET_PLUGINS_DIRECTORY)
+  },
+
+  /**
+   * @returns {Promise<{ ok: boolean, path: string }>}
+   */
+  openPluginsFolder: () => {
+    return ipcRenderer.invoke(IpcChannels.OPEN_PLUGINS_FOLDER)
+  },
+
+  /**
+   * @returns {Promise<object[]>}
+   */
+  getThemes: () => {
+    return ipcRenderer.invoke(IpcChannels.GET_THEMES)
+  },
+
+  /**
+   * @param {string} themeId
+   * @returns {Promise<{ id: string, manifest: object, source: string | null, css: string | null } | { error: string }>}
+   */
+  getThemeCode: (themeId) => {
+    return ipcRenderer.invoke(IpcChannels.GET_THEME_CODE, themeId)
+  },
+
+  getThemesDirectory: () => {
+    return ipcRenderer.invoke(IpcChannels.GET_THEMES_DIRECTORY)
+  },
+
+  /**
+   * @returns {Promise<{ ok: boolean, path: string }>}
+   */
+  openThemesFolder: () => {
+    return ipcRenderer.invoke(IpcChannels.OPEN_THEMES_FOLDER)
   }
 }

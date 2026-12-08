@@ -1,0 +1,8 @@
+{
+  "name": "Soft Corners",
+  "version": "1.0.0",
+  "author": "FreeTube",
+  "description": "Overlay that rounds cards, buttons and thumbnails. Enable last so it sits on top of other themes.",
+  "css": "theme.css",
+  "scheme": "dark"
+}

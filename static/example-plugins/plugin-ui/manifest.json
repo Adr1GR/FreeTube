@@ -1,0 +1,8 @@
+{
+  "name": "Plugin UI",
+  "version": "2.2.4",
+  "author": "Tweaked FreeTube",
+  "description": "Shared plugin helpers: page IDs, player API, mount slots, nav items, settings widgets, and UI chrome.",
+  "role": "dependency",
+  "main": "index.js"
+}

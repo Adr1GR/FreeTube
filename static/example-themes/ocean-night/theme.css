@@ -1,0 +1,36 @@
+body.customThemes {
+  --primary-text-color: #d7f0f5;
+  --secondary-text-color: #9ec4cc;
+  --tertiary-text-color: #6a8f98;
+  --title-color: #7fdbda;
+  --bg-color: #07141c;
+  --favorite-icon-color: #2ec4b6;
+  --card-bg-color: #0d2230;
+  --secondary-card-bg-color: rgb(7 20 28 / 82%);
+  --scrollbar-color: #1a3a48;
+  --scrollbar-color-hover: #2a5a6c;
+  --side-nav-color: #0a1a24;
+  --side-nav-hover-color: #0f2836;
+  --side-nav-active-color: #123040;
+  --search-bar-color: #0a1a24;
+  --primary-shadow-color: rgb(0 12 18 / 80%);
+  --text-with-main-color: #04201c;
+  --primary-color: #2ec4b6;
+  --primary-color-hover: #48d4c6;
+  --primary-color-active: #1a9e93;
+  --text-with-accent-color: #042230;
+  --accent-color-rgb: 91 192 235;
+  --accent-color-hover: #3db5e8;
+  --accent-color-active: #1e8fc7;
+  --accent-color-light: #a8def5;
+  --accent-color-visited: #1477a8;
+  --side-nav-hover-text-color: #d7f0f5;
+  --side-nav-active-text-color: #7fdbda;
+  --scrollbar-text-color-hover: #d7f0f5;
+}
+
+body.customThemes .card,
+body.customThemes .ft-card,
+body.customThemes .sectionBody {
+  border: 1px solid rgb(46 196 182 / 22%);
+}

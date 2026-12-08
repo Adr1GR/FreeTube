@@ -1,3 +1,4 @@
+import { h } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import Subscriptions from '../views/Subscriptions/Subscriptions.vue'
 import SubscribedChannels from '../views/SubscribedChannels/SubscribedChannels.vue'
@@ -141,6 +142,19 @@ const router = createRouter({
         title: 'Post',
       },
       component: Post
+    },
+    {
+      path: '/:pluginPath(.*)*',
+      name: 'pluginPage',
+      meta: {
+        title: ''
+      },
+      component: {
+        name: 'PluginPageHost',
+        render() {
+          return h('div', { class: 'pluginPageHost' })
+        }
+      }
     }
   ],
   scrollBehavior(to, from, savedPosition) {

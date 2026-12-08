@@ -105,7 +105,7 @@
 
 <script setup>
 import { marked } from 'marked'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -131,6 +131,9 @@ import { translateWindowTitle } from './helpers/strings'
 import { loadLocale } from './i18n/index'
 import { getLocalClip } from './helpers/api/local.js'
 import { getClipInvidious } from './helpers/api/invidious.js'
+import { notifyPluginRouteChange, startEnabledPlugins } from './helpers/plugins'
+import { applyCustomThemes } from './helpers/themes'
+import { placeThemeStylesLast } from './helpers/userStyles'
 
 const route = useRoute()
 const router = useRouter()
@@ -178,6 +181,17 @@ onMounted(async () => {
 
   updateTheme()
 
+  if (route.path === '/') {
+    await router.replace({ path: landingPage.value })
+  }
+
+  if (process.env.IS_ELECTRON) {
+    await applyCustomThemes()
+    await startEnabledPlugins()
+    notifyPluginRouteChange(route)
+    placeThemeStylesLast()
+  }
+
   await store.dispatch('fetchInvidiousInstancesFromFile')
   if (defaultInvidiousInstance.value === '') {
     await store.dispatch('setRandomCurrentInvidiousInstance')
@@ -190,10 +204,12 @@ onMounted(async () => {
   })
 
   store.dispatch('grabAllProfiles', t('Profile.All Channels')).then(() => {
-    store.dispatch('grabHistory')
-    store.dispatch('grabAllPlaylists')
-    store.dispatch('grabAllSubscriptions')
-    store.dispatch('grabSearchHistoryEntries')
+    const dataLoads = Promise.all([
+      store.dispatch('grabHistory'),
+      store.dispatch('grabAllPlaylists'),
+      store.dispatch('grabAllSubscriptions'),
+      store.dispatch('grabSearchHistoryEntries')
+    ])
 
     if (process.env.IS_ELECTRON) {
       store.dispatch('setupListenersToSyncWindows')
@@ -205,14 +221,26 @@ onMounted(async () => {
 
     dataReady.value = true
 
+    if (process.env.IS_ELECTRON) {
+      nextTick(() => {
+        notifyPluginRouteChange(route)
+        placeThemeStylesLast()
+      })
+    }
+
+    dataLoads.then(() => {
+      if (process.env.IS_ELECTRON) {
+        nextTick(() => {
+          notifyPluginRouteChange(route)
+          placeThemeStylesLast()
+        })
+      }
+    })
+
     setTimeout(() => {
       checkForNewUpdates()
     }, 500)
   })
-
-  if (route.path === '/') {
-    router.replace({ path: landingPage.value })
-  }
 
   setWindowTitle()
 
@@ -244,8 +272,30 @@ const secColor = computed(() => store.getters.getSecColor)
 
 watch(secColor, updateTheme)
 
+/** @type {import('vue').ComputedRef<string>} */
+const enabledCustomThemes = computed(() => store.getters.getEnabledCustomThemes)
+
+watch(enabledCustomThemes, () => {
+  if (process.env.IS_ELECTRON) {
+    applyCustomThemes()
+  }
+})
+
+watch(() => route.fullPath, () => {
+  if (process.env.IS_ELECTRON) {
+    nextTick(() => {
+      notifyPluginRouteChange(route)
+      placeThemeStylesLast()
+    })
+  }
+})
+
 function updateTheme() {
-  document.body.className = `${baseTheme.value || 'system'} main${mainColor.value || 'Red'} sec${secColor.value || 'Blue'}`
+  const classes = [`${baseTheme.value || 'system'}`, `main${mainColor.value || 'Red'}`, `sec${secColor.value || 'Blue'}`]
+  if (process.env.IS_ELECTRON) {
+    classes.push('customThemes')
+  }
+  document.body.className = classes.join(' ')
   document.body.dataset.systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 

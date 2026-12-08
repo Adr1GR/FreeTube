@@ -315,6 +315,8 @@ const state = {
   quickBookmarkTargetPlaylistId: 'favorites',
   generalAutoLoadMorePaginatedItemsEnabled: false,
   hideToTrayOnMinimize: false,
+  enabledPlugins: '[]',
+  enabledCustomThemes: '[]',
 
   // The settings below have side effects
   currentLocale: 'system',

@@ -1,0 +1,215 @@
+.watchVideoInfo .profileRow.yt-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.watchVideoInfo .yt-channel-row > :first-child .channelThumbnail {
+  margin-inline-end: 0;
+}
+
+.watchVideoInfo .yt-channel-row > :nth-child(2) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.watchVideoInfo .yt-channel-row > :nth-child(2) > :first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.watchVideoInfo .yt-channel-row .channelName {
+  margin: 0;
+  inset-block-start: 0;
+}
+
+.watchVideoInfo .yt-subscriber-count {
+  color: var(--yt-text-secondary, var(--tertiary-text-color));
+  font-size: 12px;
+  line-height: 1.4;
+  margin-block-start: 2px;
+}
+
+.watchVideoInfo .yt-channel-row .buttonList {
+  margin: 0;
+  align-items: stretch;
+}
+
+.watchVideoInfo .yt-channel-row .ftSubscribeButton {
+  flex-shrink: 0;
+}
+
+.watchVideoInfo .yt-channel-row .subscribeButton.btn,
+.watchVideoInfo .yt-channel-row .profileDropdownToggle.btn {
+  box-sizing: border-box !important;
+  block-size: 36px !important;
+  min-block-size: 36px !important;
+  margin: 0;
+  flex: none;
+}
+
+.watchVideoInfo .yt-channel-row .subscribeButton.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 96px;
+  padding-block: 0;
+  padding-inline: 16px;
+  font-size: 0 !important;
+  line-height: 0;
+  color: transparent !important;
+}
+
+.watchVideoInfo .yt-channel-row .subscribeButton.btn::before {
+  content: attr(data-yt-action);
+  color: var(--yt-subscribe-text, #0f0f0f);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.watchVideoInfo .yt-channel-row .profileDropdownToggle.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  padding-block: 0;
+  padding-inline: 10px;
+  margin-inline-start: 8px;
+}
+
+.watchVideoInfo .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn {
+  background-color: var(--yt-chip, var(--secondary-card-bg-color)) !important;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+.watchVideoInfo .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn::before {
+  color: var(--yt-text, var(--primary-text-color));
+}
+
+.watchVideoInfo .ftSubscribeButton[data-yt-subscribed='1'] .subscribeButton.btn:hover {
+  background-color: var(--yt-chip-hover, var(--side-nav-hover-color)) !important;
+}
+
+.watchVideoInfo .videoOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.watchVideoInfo .videoOptionsMobileRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.watchVideoInfo .videoOptions .iconButton {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box !important;
+  block-size: 36px !important;
+  min-block-size: 36px !important;
+  padding-block: 0 !important;
+  padding-inline: 14px !important;
+  border-radius: 18px !important;
+  background-color: var(--yt-chip, var(--secondary-card-bg-color)) !important;
+  box-shadow: none !important;
+  color: var(--yt-text, var(--primary-text-color)) !important;
+  font-size: 18px !important;
+  line-height: 1;
+}
+
+.watchVideoInfo .videoOptions .iconButton:hover,
+.watchVideoInfo .videoOptions .iconButton:focus-visible {
+  background-color: var(--yt-chip-hover, var(--side-nav-hover-color)) !important;
+}
+
+.watchVideoInfo .videoOptions .iconButton[data-yt-label]::after {
+  content: attr(data-yt-label);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.watchVideoInfo .ft-likes-actions {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  block-size: 36px;
+  border-radius: 18px;
+  background-color: var(--yt-chip, var(--secondary-card-bg-color));
+  gap: 0 !important;
+}
+
+.watchVideoInfo .ft-likes-actions .ftIconButton {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.watchVideoInfo .ft-likes-actions .ftIconButton:first-child {
+  position: relative;
+}
+
+.watchVideoInfo .ft-likes-actions .ftIconButton:first-child::after {
+  content: '';
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-end: 0;
+  z-index: 1;
+  inline-size: 1px;
+  pointer-events: none;
+  background-color: var(--yt-separator, rgb(255 255 255 / 20%));
+}
+
+.watchVideoInfo .ft-likes-actions .iconButton {
+  flex: 1;
+  inline-size: 100%;
+  min-inline-size: 52px;
+  padding-inline: 16px !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+.watchVideoInfo .ft-likes-actions .iconButton:hover,
+.watchVideoInfo .ft-likes-actions .iconButton:focus-visible {
+  background-color: var(--yt-chip-hover, var(--side-nav-hover-color)) !important;
+}
+
+.watchVideoInfo .videoOptions .iconButton.is-on,
+.watchVideoInfo .videoOptions .ft-likes-icon-button.is-on,
+.watchVideoInfo .videoOptions .ft-player-picture-icon-button.is-on {
+  background-color: var(--yt-chip-hover, var(--side-nav-hover-color)) !important;
+  box-shadow: none !important;
+  color: var(--yt-text, var(--primary-text-color)) !important;
+}
+
+.watchVideoInfo .videoOptions .select-text {
+  display: inline-flex;
+  align-items: center;
+  block-size: 36px;
+  padding-inline: 12px;
+  border-radius: 18px;
+  background-color: var(--yt-chip, var(--secondary-card-bg-color));
+  box-shadow: none;
+}
+
+.yt-history-chip {
+  cursor: pointer;
+}
+
+.yt-history-tool {
+  text-decoration: none;
+}

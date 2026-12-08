@@ -1,0 +1,8 @@
+{
+  "name": "Video Comments AutoReload",
+  "version": "1.0.0",
+  "author": "Tweaked FreeTube",
+  "description": "Loads comments automatically when you open a video.",
+  "depends": ["plugin-ui"],
+  "main": "index.js"
+}

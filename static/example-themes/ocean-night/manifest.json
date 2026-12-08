@@ -1,0 +1,9 @@
+{
+  "name": "Ocean Night",
+  "version": "1.0.0",
+  "author": "FreeTube",
+  "description": "A full dark teal theme. Enable this as the base layer, then stack font or shape overlays on top.",
+  "css": "theme.css",
+  "scheme": "dark",
+  "background": "#07141c"
+}

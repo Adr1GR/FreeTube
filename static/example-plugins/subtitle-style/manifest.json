@@ -1,0 +1,98 @@
+{
+  "name": "Subtitle Style",
+  "version": "1.4.0",
+  "author": "Tweaked FreeTube",
+  "description": "Customize subtitle font, size, color, background, outline and position.",
+  "depends": ["plugin-ui"],
+  "main": "index.js",
+  "settings": [
+    {
+      "id": "fontSize",
+      "type": "select",
+      "label": "Size",
+      "description": "How large the subtitles appear on the video.",
+      "default": "100",
+      "options": [
+        { "value": "80", "label": "Small" },
+        { "value": "100", "label": "Default" },
+        { "value": "130", "label": "Large" },
+        { "value": "160", "label": "Extra large" },
+        { "value": "200", "label": "Huge" }
+      ]
+    },
+    {
+      "id": "fontFamily",
+      "type": "select",
+      "label": "Font",
+      "default": "cjk",
+      "options": [
+        { "value": "default", "label": "Player default" },
+        { "value": "sans", "label": "Sans-serif" },
+        { "value": "cjk", "label": "CJK / Japanese" },
+        { "value": "serif", "label": "Serif" },
+        { "value": "rounded", "label": "Rounded" },
+        { "value": "mono", "label": "Monospace" }
+      ]
+    },
+    {
+      "id": "textColor",
+      "type": "select",
+      "label": "Text color",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "yellow", "label": "Yellow" },
+        { "value": "cyan", "label": "Cyan" },
+        { "value": "lime", "label": "Lime" },
+        { "value": "pink", "label": "Pink" },
+        { "value": "orange", "label": "Orange" },
+        { "value": "red", "label": "Red" },
+        { "value": "black", "label": "Black" }
+      ]
+    },
+    {
+      "id": "background",
+      "type": "select",
+      "label": "Background",
+      "default": "medium",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "light", "label": "Light dark box" },
+        { "value": "medium", "label": "Dark box" },
+        { "value": "solid", "label": "Solid black" },
+        { "value": "white", "label": "White box" }
+      ]
+    },
+    {
+      "id": "outline",
+      "type": "select",
+      "label": "Outline",
+      "default": "shadow",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "thin", "label": "Thin" },
+        { "value": "thick", "label": "Thick" },
+        { "value": "shadow", "label": "Drop shadow" }
+      ]
+    },
+    {
+      "id": "position",
+      "type": "select",
+      "label": "Position",
+      "description": "How far the subtitles sit from the bottom of the video.",
+      "default": "default",
+      "options": [
+        { "value": "lower", "label": "Lower" },
+        { "value": "default", "label": "Default" },
+        { "value": "higher", "label": "Higher" },
+        { "value": "highest", "label": "Much higher" }
+      ]
+    },
+    {
+      "id": "bold",
+      "type": "toggle",
+      "label": "Bold text",
+      "default": true
+    }
+  ]
+}

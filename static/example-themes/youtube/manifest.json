@@ -1,0 +1,9 @@
+{
+  "name": "YouTube",
+  "version": "1.4.39",
+  "author": "FreeTube",
+  "description": "Makes FreeTube look like the YouTube website. Uses YouTube Dark when the base theme is dark, and YouTube Light when the base theme is Light. Enable this as your only full theme.",
+  "css": "theme.css",
+  "scheme": "system",
+  "background": "#0f0f0f"
+}
